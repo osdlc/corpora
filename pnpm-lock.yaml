@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@osdlc/corpus-schema':
-        specifier: ^0.6.0
-        version: 0.6.0
+        specifier: ^0.7.0
+        version: 0.7.0
 
   system-cleanup/profile:
     devDependencies:
@@ -32,8 +32,8 @@ packages:
   '@osdlc/corpus-profile-claims@0.2.0':
     resolution: {integrity: sha512-6ioaWncjpfh2zopXwVR859FGY1DKHNyXvRbOs2vvX/qrPlfE6oZedqoUxYesfLGtra5OJ/YSlCUXEOJRLpj1dg==}
 
-  '@osdlc/corpus-schema@0.6.0':
-    resolution: {integrity: sha512-QNYpoWljPtvtDk7nZrLOfq1XDftaEVWCYc+8Q9sO7kyidBdr49ZkwLV+EBRLxXi+Zy89p9x2DwhPaTN8wL+PZQ==}
+  '@osdlc/corpus-schema@0.7.0':
+    resolution: {integrity: sha512-GN1I4VSTod7unXDarC+01FuMImKsf2Tn6iCxH9kXrHb52ROo3GK2KEkVQwJxMpApwKdOVdXicRninRewXXfZXQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -78,7 +78,7 @@ snapshots:
 
   '@osdlc/corpus-profile-claims@0.2.0': {}
 
-  '@osdlc/corpus-schema@0.6.0':
+  '@osdlc/corpus-schema@0.7.0':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.2
       '@osdlc/markdown-link': 0.11.1
