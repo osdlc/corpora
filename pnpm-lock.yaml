@@ -10,7 +10,7 @@ importers:
     devDependencies:
       '@osdlc/corpus-schema':
         specifier: ^0.8.0
-        version: 0.8.0
+        version: 0.8.1
 
   system-cleanup/profile:
     devDependencies:
@@ -32,8 +32,8 @@ packages:
   '@osdlc/corpus-profile-claims@0.2.0':
     resolution: {integrity: sha512-6ioaWncjpfh2zopXwVR859FGY1DKHNyXvRbOs2vvX/qrPlfE6oZedqoUxYesfLGtra5OJ/YSlCUXEOJRLpj1dg==}
 
-  '@osdlc/corpus-schema@0.8.0':
-    resolution: {integrity: sha512-u2CLpQyDtA5g5P/k1JnZpeyqYjiBd6HnoWTOd6ZXMnklF0So6ehMFt0vM8GI9Wv5EcL6ipNcZXKyAbB9Ioc1ww==}
+  '@osdlc/corpus-schema@0.8.1':
+    resolution: {integrity: sha512-o6hRmJfEFup2LnB8COZXtEYfD9jiHAg+QClsIDm9cHzj9WbBXyT9UyYgxux9gyUzpB3UT2FjXRysZIkhDLYDEg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -41,8 +41,8 @@ packages:
     resolution: {integrity: sha512-ckZPpz+i5aRTmncUvrPOvuXm7rQDqaaluhkUn/wxCmWXFwdGyxJgLkGBpqnyd1AyYUoDiMZ3vmV4dsW2tv7J6Q==}
     engines: {node: '>=22'}
 
-  '@osdlc/markdown-link@0.11.1':
-    resolution: {integrity: sha512-CKMIs1ih+BG1szfFVjhUeOz8n/S5/qCn0tR9b16E8J9N/8+4uimHTqvjrAdaPI6l3t0LFt2aImTg/zMnzJu58w==}
+  '@osdlc/markdown-link@0.12.0':
+    resolution: {integrity: sha512-xAOG7yRB7Ca48tb8v/ixymcWr6BuV2WQKOukjtjhahbFv28oWdIZF0V4JphM0wwBNbvpX4PfF0/BCIwN4XquWw==}
     engines: {node: '>=22'}
 
   ajv-formats@3.0.1:
@@ -78,17 +78,17 @@ snapshots:
 
   '@osdlc/corpus-profile-claims@0.2.0': {}
 
-  '@osdlc/corpus-schema@0.8.0':
+  '@osdlc/corpus-schema@0.8.1':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.2
-      '@osdlc/markdown-link': 0.11.1
+      '@osdlc/markdown-link': 0.12.0
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       yaml: 2.9.1
 
   '@osdlc/frontmatter-lossless@1.1.2': {}
 
-  '@osdlc/markdown-link@0.11.1': {}
+  '@osdlc/markdown-link@0.12.0': {}
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
