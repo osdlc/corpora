@@ -9,31 +9,31 @@ importers:
   .:
     devDependencies:
       '@osdlc/corpus-schema':
-        specifier: ^0.8.0
-        version: 0.8.1
+        specifier: ^0.9.0
+        version: 0.9.0
 
   system-cleanup/profile:
     devDependencies:
       '@osdlc/corpus-profile-claims':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
 
   system-cleanup/reference:
     devDependencies:
       '@osdlc/corpus-profile-claims':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.0
+        version: 0.3.0
       '@osdlc/corpus-profile-system-cleanup':
         specifier: workspace:*
         version: link:../profile
 
 packages:
 
-  '@osdlc/corpus-profile-claims@0.2.0':
-    resolution: {integrity: sha512-6ioaWncjpfh2zopXwVR859FGY1DKHNyXvRbOs2vvX/qrPlfE6oZedqoUxYesfLGtra5OJ/YSlCUXEOJRLpj1dg==}
+  '@osdlc/corpus-profile-claims@0.3.0':
+    resolution: {integrity: sha512-Dc/fMsVRGuCIxaT9/2qu7We2EwBBr7QNjCLJoxu0XmpbT8RrrgQbO3TzSn2ycqrr4E5pkCPJzVoiiH92nlm1OQ==}
 
-  '@osdlc/corpus-schema@0.8.1':
-    resolution: {integrity: sha512-o6hRmJfEFup2LnB8COZXtEYfD9jiHAg+QClsIDm9cHzj9WbBXyT9UyYgxux9gyUzpB3UT2FjXRysZIkhDLYDEg==}
+  '@osdlc/corpus-schema@0.9.0':
+    resolution: {integrity: sha512-PrChS+et6ogvmyhNUXtLBf4m8RkNl4u0relLbl3s3p2mTo96iQHw27IWD1HglbC2O+DPuCRKtiVh7ZTDav3bYQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -76,9 +76,9 @@ packages:
 
 snapshots:
 
-  '@osdlc/corpus-profile-claims@0.2.0': {}
+  '@osdlc/corpus-profile-claims@0.3.0': {}
 
-  '@osdlc/corpus-schema@0.8.1':
+  '@osdlc/corpus-schema@0.9.0':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.2
       '@osdlc/markdown-link': 0.12.0

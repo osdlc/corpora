@@ -1,4 +1,5 @@
 ---
+x-abstract: true
 x-extends: claims/methods
 ---
 
