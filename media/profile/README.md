@@ -38,54 +38,73 @@ Films, shows and books come first: they are what people log most formally elsewh
 were checked against what the main trackers import and export. Games, albums and podcasts are
 lighter, and were checked only against what the Media DB plugin writes, or not at all for podcasts.
 
+## Start in Obsidian
+
+Nothing to install:
+
+1. Download this repository (**Code**, then **Download ZIP**) and copy the folder `media/profile/starter`
+   into your vault. Call it `Media`, or anything you like.
+2. Open [`Start here`](starter/Start%20here.md) in it.
+
+It holds a blank note for each type, three filled-in examples with their logs, and `Media.base` with tables
+for Obsidian Bases.
+
 ## Fill one in
 
-1. **Set up.** In the folder that will hold your notes, add a root file such as `my-media.corpus-schema.md`:
+A work goes in the folder for its kind. This is `films/Night of the Living Dead (1968).md`, and only
+`title` is required:
 
-   ```yaml
-   ---
-   corpus-schema: 0
-   level: 2
-   extends:
-     media: "@osdlc/corpus-profile-media"
-   uses: [media/*]
-   ---
-   ```
+```yaml
+---
+title: Night of the Living Dead
+year: 1968
+director: [George A. Romero]
+imdb_id: tt0063350
+---
+```
 
-   Until the package is on npm, copy this package's `corpus/` folder beside yours and name it by path:
-   `media: ../corpus`.
-2. **Add a work.** Make `films/Night of the Living Dead (1968).md`. Only `title` is required:
+A log goes in `logs/`. This is `logs/2026-10-31 Night of the Living Dead.md`. Only `work` is required, and it
+is the work's file name as a link, in quotes:
 
-   ```yaml
-   ---
-   title: Night of the Living Dead
-   year: 1968
-   director: [George A. Romero]
-   imdb_id: tt0063350
-   ---
-   ```
+```yaml
+---
+work: "[[Night of the Living Dead (1968)]]"
+date: 2026-10-31
+rating: 9
+repeat: true
+medium: cinema
+---
 
-3. **Log it.** Make `logs/2026-10-31 Night of the Living Dead.md`. Only `work` is required, and it is
-   the work's file name as a link, in quotes:
+Better in a full room.
+```
 
-   ```yaml
-   ---
-   work: "[[Night of the Living Dead (1968)]]"
-   date: 2026-10-31
-   rating: 9
-   repeat: true
-   medium: cinema
-   ---
+## Check your notes
 
-   Better in a full room.
-   ```
+This part is optional, and needs [Node.js](https://nodejs.org). It finds a mistyped date or a link to a
+film that is not there. The folder that holds your notes needs a root file, such as
+`my-media.corpus-schema.md`, that says where the types are:
 
-4. **Check it.** `npx @osdlc/corpus-schema validate --strict .` names each file and field that is wrong.
+```yaml
+---
+corpus-schema: 0
+level: 2
+extends:
+  media: "@osdlc/corpus-profile-media"
+uses: [media/*]
+---
+```
 
-[`example/`](example/media-example.corpus-schema.md) is a small vault with all of this in it. It has a
-blank [template](example/templates/) for each type, and `Media.base` with tables for Obsidian Bases.
+The starter has one already. Until the package is on npm, copy this package's `corpus/` folder to sit
+beside your notes and name it by path, as the starter does: `media: ../corpus`. Then, in the folder of
+notes, run:
 
-### Rules worth knowing
+```sh
+npx @osdlc/corpus-schema validate --strict .
+```
+
+It names each file and field that is wrong.
+
+## Rules worth knowing
 
 - **Ratings** run from 0.5 to 10 in half points. Five stars is 10, and half a star is 1. Not rated is
   empty, never 0.

@@ -1,5 +1,5 @@
 ---
-title: "{{title}}"
+title:
 year:
 creator:
 writer:
@@ -13,7 +13,7 @@ tmdb_id:
 tvdb_id:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

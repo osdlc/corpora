@@ -1,6 +1,6 @@
 ---
-work: "[[ ]]"
-date: {{date}}
+work:
+date:
 started:
 status:
 rating:

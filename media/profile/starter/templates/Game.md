@@ -1,5 +1,5 @@
 ---
-title: "{{title}}"
+title:
 year:
 developers:
 publishers:
@@ -8,7 +8,7 @@ steam_id:
 igdb_id:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

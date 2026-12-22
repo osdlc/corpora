@@ -1,5 +1,5 @@
 ---
-title: "{{title}}"
+title:
 year:
 director:
 writer:
@@ -11,7 +11,7 @@ tmdb_id:
 letterboxd_url:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

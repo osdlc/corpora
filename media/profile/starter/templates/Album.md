@@ -1,5 +1,5 @@
 ---
-title: "{{title}}"
+title:
 year:
 artists:
 label:
@@ -8,7 +8,7 @@ runtime:
 musicbrainz_id:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

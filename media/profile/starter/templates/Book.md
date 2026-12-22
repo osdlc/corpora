@@ -1,5 +1,5 @@
 ---
-title: "{{title}}"
+title:
 year:
 author:
 translator:
@@ -14,7 +14,7 @@ openlibrary_id:
 goodreads_id:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

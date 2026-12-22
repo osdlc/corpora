@@ -10,7 +10,7 @@ views:
     name: Films
     filters:
       and:
-        - file.inFolder("films")
+        - 'file.folder.endsWith("films")'
     order:
       - file.name
       - year
@@ -33,7 +33,7 @@ views:
     name: Log
     filters:
       and:
-        - file.inFolder("logs")
+        - 'file.folder.endsWith("logs")'
     order:
       - date
       - work

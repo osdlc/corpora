@@ -1,12 +1,12 @@
 ---
-title: "{{title}}"
+title:
 year:
 host:
 publisher:
 feed_url:
 genres:
 image:
-status: planned
+status:
 rating:
 last:
 ---

@@ -16,5 +16,5 @@
     "access": "public"
   },
   "corpus": "corpus",
-  "files": ["corpus/", "example/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
+  "files": ["corpus/", "starter/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
 }
