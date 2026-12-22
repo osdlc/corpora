@@ -1,0 +1,26 @@
+{
+  "name": "@osdlc/corpus-profile-health",
+  "version": "0.1.0",
+  "description": "Record types for the notes people keep about their own body and mind, for corpus-schema: sleep, moods and body measurements. Made to be filled in by hand in Obsidian or an app like it.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "health/profile"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/health/profile#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus-profile", "quantified-self", "health", "obsidian", "sleep", "mood", "body-measurements", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "starter/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "peerDependencies": {
+    "@osdlc/corpus-profile-tracking": "^0.1.0"
+  },
+  "devDependencies": {
+    "@osdlc/corpus-profile-tracking": "workspace:*"
+  }
+}

@@ -2,6 +2,7 @@
 # package name. They hold Markdown and JSON Schema and no code.
 packages:
   - 'health/measures'
+  - 'health/profile'
   - 'system-cleanup/profile'
   - 'system-cleanup/reference'
   - 'tracking/profile'

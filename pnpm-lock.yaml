@@ -18,6 +18,12 @@ importers:
         specifier: workspace:*
         version: link:../../tracking/profile
 
+  health/profile:
+    devDependencies:
+      '@osdlc/corpus-profile-tracking':
+        specifier: workspace:*
+        version: link:../../tracking/profile
+
   system-cleanup/profile:
     devDependencies:
       '@osdlc/corpus-profile-claims':

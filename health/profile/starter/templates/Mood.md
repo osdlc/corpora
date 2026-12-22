@@ -1,0 +1,10 @@
+---
+date:
+time:
+mood_kind:
+mood:
+energy:
+stress:
+emotions:
+context:
+---

@@ -1,0 +1,16 @@
+---
+property:
+quantity:
+value_type:
+unit:
+ucum:
+values:
+min:
+max:
+aggregation:
+direction:
+derived_from:
+healthkit:
+health_connect:
+loinc:
+---

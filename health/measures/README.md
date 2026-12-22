@@ -1,6 +1,6 @@
 # @osdlc/corpus-health-measures
 
-What a person can measure about their body and health: 111 measures, from weight and sleep to LDL
+What a person can measure about their body and health: 115 measures, from weight and sleep to LDL
 cholesterol. Each has a stable slug, a unit, the factor to the other unit people use, and the names
 that Apple HealthKit and Android Health Connect give it. An app that takes its measures from here can
 store a weight, a night's sleep and a lab result in the same way.
@@ -12,12 +12,15 @@ not published yet.
 
 | Type | Records | Holds |
 | --- | --- | --- |
-| [`measures`](corpus/_schema/measures/measures.schema.md) | 111 | One measure: its names, unit, other unit, how to add it up, and outside names |
+| [`measures`](corpus/_schema/measures/measures.schema.md) | 115 | One measure: its names, unit, other unit, how to add it up, and outside names |
 | [`panels`](corpus/_schema/panels/panels.schema.md) | 8 | Measures taken together, such as a blood pressure reading or a complete blood count |
-| [`sources`](corpus/_schema/sources/sources.schema.md) | 31 | Each page a value was read from, with its license |
+| [`sources`](corpus/_schema/sources/sources.schema.md) | 33 | Each page a value was read from, with its license |
 
-By category: 59 lab tests, 16 vitals, 12 for activity, 10 for the body, 5 for sleep, 4 for the cycle,
+By category: 59 lab tests, 16 vitals, 12 for activity, 14 for the body, 5 for sleep, 4 for the cycle,
 3 for what someone drinks and 2 for the mind.
+
+To write down readings of your own, use [the health profile](../profile/), whose sleep, mood and body notes
+use the same property names, or the daily note in the tracking profile.
 
 The type builds on `measures` in [the tracking profile](../../tracking/profile/). So a record here and a
 measure someone writes in their own vault have the same fields, and a field that takes one takes the
@@ -51,10 +54,11 @@ The records are ours, under `MIT OR Apache-2.0`. The facts in them come from:
 
 | Source | Gives | License |
 | --- | --- | --- |
-| CDC, NHANES codebooks (18) | Units and factors for lab tests, body measures and blood pressure | US public domain |
+| CDC, NHANES codebooks (19) | Units and factors for lab tests, body measures and blood pressure | US public domain |
 | MedlinePlus medical test pages (6) | What is in each panel | US public domain |
 | NIST Special Publication 811 | Factors to pounds, inches, miles and other US units | US public domain |
 | NIH Office of Dietary Supplements, NIDDK | The units of vitamin D and of kidney filtration | US public domain |
+| NIOSH, a survey of firefighters | Where the tape goes for the chest and the neck | No license stated. The fact only |
 | NIAAA | The size of a US standard drink | No license stated. The fact only |
 | Apple HealthKit, Android Health Connect | Their names for things. Identifiers only | Apple states none on the pages. Google's content license |
 | UCUM | Unit codes. Identifiers only | UCUM license |
@@ -73,7 +77,6 @@ Categories, property names, aggregations, aliases and the sentence on each measu
 - **Normal ranges.** They depend on age, sex and the lab. `nhanes_variable` points at the survey
   results that a research package could take them from.
 - **HbA1c in mmol/mol.** The two scales need an equation, and no source here states it.
-- **Body sizes with no source yet:** neck, chest, thigh and calf.
 - **Energy and stress scores.** Every app has its own scale, and no source here defines one.
 - **What a workout measures**, such as reps, load and pace. That is the fitness vocabulary.
 - **Urine tests, and tests of single conditions**, such as a pregnancy test.
