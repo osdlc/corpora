@@ -51,7 +51,7 @@ nowhere:
 - **Only notes.** No `package.json`, schemas or tools. A data drop holds no research.
 - **File names are titles**, `Vitamin A.md`. The slug stays as the `id` property. `sources` and
   `documents` keep their slug as the file name.
-- **References become links**, in properties and in text. A link carries the path from the top of the
+- **References become links**, in properties and in text, whether the record has an id or `[[id]]`. A link carries the path from the top of the
   vault and shows only the name: `[[Food nutrients/Nutrients/Water|Water]]`.
 - **Sources become web links**, and `research` one more, at the end of the note.
 - **Longer fields and tables move into the text**, where the package asks for it.
@@ -72,13 +72,14 @@ record a title that no other record in its corpus has.
 
 **Two corpora can use the same name.** Water is a nutrient and a health measure, and Core is a muscle
 region and a movement pattern. Obsidian looks for a bare `[[Water]]` in the whole vault and may pick the
-wrong one, so no link in a drop is bare. That asks two things:
+wrong one, so no link in a drop is bare. That asks three things:
 
 - **Of people:** put the folder at the top of the vault and keep its name. When a name is in two folders,
   Obsidian's list shows both to pick from as you type `[[`.
 - **Of a corpus:** a title that no other corpus has, since the title names the folder. The build stops when
-  two are the same. In a `starter/`, which is written by hand, a link carries enough of its path to be
-  the only match, such as `[[measures/Water]]`.
+  two are the same.
+- **Of a `starter/`**, which is written by hand: names that no other corpus is likely to use, such as
+  `Daily water`. Its links stay bare, since a `wikilink` field takes a note's name and no path.
 
 The **research drop** is a second folder to put beside the first. Its notes link to the data's, so each
 one shows up under Backlinks in the data's note, and taking the folder away again leaves no broken link.
