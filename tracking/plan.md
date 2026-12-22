@@ -89,7 +89,7 @@ It is the most tracked thing of all, so soon:
 ### Where health measures go
 
 - **The catalog is data**, in `health/measures`: what each vital sign, lab test and body measure is,
-  its unit, its outside ids, and which ones are taken together.
+  its unit, its outside ids, and which ones are taken together. Each fact comes from a public page.
 - **The readings are schemas**, in this profile: a blood pressure reading, a set of lab results.
 - **Reference ranges are research.** They depend on age, sex and the lab, so each needs its source.
 

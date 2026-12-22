@@ -19,11 +19,21 @@ The profile holds types and no records. Your records stay in your own vault.
 
 Start with `days` alone. The others are there for when a daily note is not enough.
 
-## Use it
+## Start in Obsidian
 
-It is not on npm yet. Until it is, name the path of a copy of `corpus/` in place of the package name.
+Nothing to install:
 
-Put a root file in the folder that holds your notes, named after your corpus, such as
+1. Download this repository (**Code**, then **Download ZIP**) and copy the folder
+   `tracking/profile/starter` into your vault. Call it `Tracking`, or anything you like.
+2. Open [`Start here`](starter/Start%20here.md) in it.
+
+It holds a blank note for each type, a few filled-in ones, and `Tracking.base` with tables for Obsidian
+Bases. Everything in the examples is invented.
+
+## Check your notes
+
+This part is optional, and needs [Node.js](https://nodejs.org). It finds a mistyped date, or a weight
+written as text. The starter has the root file it needs. In a folder of your own, put a root file such as
 `my-tracking.corpus-schema.md`:
 
 ```yaml
@@ -36,6 +46,10 @@ uses: tracking/*
 ---
 ```
 
+The package is not on npm yet. Until it is, copy its `corpus/` folder to sit beside your notes and name it
+by path, as the starter does: `tracking: ../corpus`. Then, in the folder of notes, run
+`npx @osdlc/corpus-schema validate .`
+
 Notes in `days/`, `habits/` and the rest are then checked against the types. To keep a folder name
 you already have, such as `Journal/`, leave that type out of `uses` and give the folder a type of its
 own, in `_schema/Journal/Journal.schema.md`:
@@ -45,9 +59,6 @@ own, in `_schema/Journal/Journal.schema.md`:
 x-extends: tracking/days
 ---
 ```
-
-[`example/`](example/example.corpus-schema.md) is a small vault to copy from. Everything in it is
-invented, and it is not part of the npm package.
 
 ## How the types work
 

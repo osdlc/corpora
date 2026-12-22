@@ -1,0 +1,47 @@
+views:
+  - type: table
+    name: Days
+    filters:
+      and:
+        - 'file.folder.endsWith("days")'
+    order:
+      - file.name
+      - mood
+      - energy
+      - sleep_duration
+      - sleep_quality
+      - steps
+      - weight
+      - water
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Sleep
+    filters:
+      and:
+        - 'file.folder.endsWith("sleep-sessions")'
+    order:
+      - date
+      - sleep_start
+      - sleep_end
+      - sleep_duration
+      - sleep_quality
+      - nap
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Moods
+    filters:
+      and:
+        - 'file.folder.endsWith("moods")'
+    order:
+      - date
+      - time
+      - mood
+      - emotions
+      - context
+    sort:
+      - property: date
+        direction: DESC

@@ -1,0 +1,15 @@
+---
+date:
+sleep_start:
+sleep_end:
+nap:
+sleep_duration:
+sleep_quality:
+sleep_score:
+awakenings:
+sleep_awake:
+sleep_light:
+sleep_deep:
+sleep_rem:
+recorded_by:
+---

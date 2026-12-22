@@ -1,0 +1,13 @@
+---
+property:
+habit_kind:
+measure:
+target:
+target_kind:
+times:
+per:
+every:
+started:
+ended:
+entries:
+---
