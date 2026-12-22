@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "validate": "corpus-schema validate --strict system-cleanup/profile/corpus system-cleanup/reference/corpus tracking/profile/corpus tracking/profile/starter"
+    "validate": "corpus-schema validate --strict health/measures/corpus system-cleanup/profile/corpus system-cleanup/reference/corpus tracking/profile/corpus tracking/profile/starter"
   },
   "devDependencies": {
     "@osdlc/corpus-schema": "^0.9.0"
