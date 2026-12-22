@@ -45,13 +45,14 @@ For data and research it is generated:
 pnpm run vault          # writes dist/vault/<Title>/ for every package that the script names
 ```
 
-`scripts/vault.mjs` makes these changes, then reads the notes back and fails if a link does not lead to
-exactly one note:
+`scripts/vault.mjs` makes these changes, then reads the notes back and fails if a link leads
+nowhere:
 
 - **Only notes.** No `package.json`, schemas or tools. A data drop holds no research.
 - **File names are titles**, `Vitamin A.md`. The slug stays as the `id` property. `sources` and
   `documents` keep their slug as the file name.
-- **References become links** such as `[[Mineral]]`, in properties and in text.
+- **References become links**, in properties and in text. A link carries the path from the top of the
+  vault and shows only the name: `[[Food nutrients/Nutrients/Water|Water]]`.
 - **Sources become web links**, and `research` one more, at the end of the note.
 - **Longer fields and tables move into the text**, where the package asks for it.
 - **Nested fields are left out**, since Obsidian cannot show them. The full package has them.
@@ -66,12 +67,21 @@ A title becomes a file name like this:
 | Two types share a title | The first type under `vault.types` keeps it. The other adds its kind | `Energy.md` and `Energy (nutrient category).md` |
 | Two records of one type share a title | Both add their id | `Flexor (a).md` and `Flexor (b).md` |
 
-Capitals do not make a name different, since macOS and Windows ignore them. Better still, give every record a
-title of its own.
+Capitals do not make a name different, since macOS and Windows ignore them. Better still, give every
+record a title that no other record in its corpus has.
 
-The **research drop** is a second folder to put beside the first. Its names are made after the data's
-and never repeat one, and its notes link to the data's by name. So each one shows up under Backlinks
-in the data's note, and taking the folder away again leaves no broken link.
+**Two corpora can use the same name.** Water is a nutrient and a health measure, and Core is a muscle
+region and a movement pattern. Obsidian looks for a bare `[[Water]]` in the whole vault and may pick the
+wrong one, so no link in a drop is bare. That asks two things:
+
+- **Of people:** put the folder at the top of the vault and keep its name. When a name is in two folders,
+  Obsidian's list shows both to pick from as you type `[[`.
+- **Of a corpus:** a title that no other corpus has, since the title names the folder. The build stops when
+  two are the same. In a `starter/`, which is written by hand, a link carries enough of its path to be
+  the only match, such as `[[measures/Water]]`.
+
+The **research drop** is a second folder to put beside the first. Its notes link to the data's, so each
+one shows up under Backlinks in the data's note, and taking the folder away again leaves no broken link.
 
 A package can say how its drop is made, under `vault` in `package.json`. All of it is optional:
 

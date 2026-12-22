@@ -55,8 +55,8 @@ Neither agency endorses this corpus.
 
 ## Put it in a vault
 
-From the repository root, `pnpm install` and `pnpm run vault`. Copy `dist/vault/Food evidence` to sit beside
-`dist/vault/Food nutrients` in your vault. Its notes then show under each nutrient's backlinks.
+From the repository root, `pnpm install` and `pnpm run vault`. Copy `dist/vault/Food nutrients` and
+`dist/vault/Food evidence` to the top of your vault and keep their names. Its notes then show under each nutrient's backlinks.
 
 ## Check it
 

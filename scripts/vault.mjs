@@ -4,7 +4,8 @@
 //   node scripts/vault.mjs food/nutrients food/evidence
 //
 // Writes dist/vault/<the corpus's title>/ for each package, then reads the notes back and fails
-// when a link does not lead to exactly one note.
+// when a link does not lead to a note. Links carry the path from the top of the vault, since two
+// corpora can each have a note called Water.
 import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,8 +32,8 @@ export function fileName(title) {
 }
 
 /**
- * A file name for every record, unique whatever the case of its letters. `types` is in order: the
- * first type to use a name keeps it. `taken` holds names that are already used, in lower case.
+ * A file name for every record, unique in the corpus whatever the case of its letters. `types` is in
+ * order: the first type to use a name keeps it. `taken` holds names already used, in lower case.
  */
 export function assignNames(types, taken = new Set()) {
   const names = new Map()
@@ -53,11 +54,10 @@ export function assignNames(types, taken = new Set()) {
   return names
 }
 
-/** The links in a note that do not lead to exactly one of `notes`, which are file names. */
+/** The links in a note that do not lead to one of `notes`, a set of paths without `.md`. */
 export function badLinks(text, notes) {
   const bad = []
-  const count = (n) => notes.filter((x) => x.toLowerCase() === n.toLowerCase()).length
-  for (const [link, target] of text.matchAll(/\[\[([^\]|#]+)[^\]]*\]\]/g)) if (count(target) !== 1) bad.push(link)
+  for (const [link, target] of text.matchAll(/\[\[([^\]|#\\]+)[^\]]*\]\]/g)) if (!notes.has(target)) bad.push(link)
   for (const [link, target] of text.matchAll(/\[[^[\]]*\]\(([^)\s]+)\)/g)) if (!/^https?:\/\//.test(target)) bad.push(link)
   return bad
 }
@@ -99,25 +99,45 @@ function load(dir) {
     })
     .filter((t) => t.records.length)
   const title = fileName(/^# (.+)$/m.exec(root.body)[1])
-  const taken = new Set([title.toLowerCase(), ...Object.values(refs).flatMap((r) => r.noteNames.map((n) => n.toLowerCase()))])
-  const names = assignNames(types, taken)
-  const c = { dir, pkg, corpus, root, refs, types, title, config, names, noteNames: [title, ...names.values()] }
+  const names = assignNames(types, new Set([title.toLowerCase()]))
+  const c = { dir, pkg, corpus, root, refs, types, title, config, names }
   c.byPath = new Map(types.flatMap((t) => t.records.map((r) => [r.path, r])))
   loaded.set(dir, c)
   return c
 }
 
-const wikilink = (name, text) => (!text || text === name ? `[[${name}]]` : `[[${name}|${text}]]`)
 const nameOf = (c, r) => c.names.get(`${r.type}/${r.id}`)
+const folderOf = (type) => type[0].toUpperCase() + type.slice(1).replaceAll('-', ' ')
+/** Where a record's note is, from the top of the vault, without `.md`. */
+const pathOf = (c, r) => `${c.title}/${folderOf(r.type)}/${nameOf(c, r)}`
+const wikilink = (c, r, text = nameOf(c, r)) => `[[${pathOf(c, r)}|${text}]]`
 
-/** Turns the corpus's relative links into wikilinks, and links to its other files into web links. */
+/** The record that `[[id]]` means in a note of type `type`: one of the same type, or the only one. */
+function byId(c, id, type) {
+  const found = c.types.flatMap((t) => t.records.filter((r) => r.id === id))
+  return found.find((r) => r.type === type) ?? (found.length === 1 ? found[0] : undefined)
+}
+
+/** Points the corpus's links between notes at the drop's notes, and links to its other files at the web. */
 function convertLinks(c, text, from) {
-  return text.replace(/\[([^[\]]*)\]\(([^)\s]+)\)/g, (link, label, target) => {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return link
+  // In a table row, a link's own bar would end the cell.
+  const link = (record, label, at) => {
+    const inTable = text.slice(text.lastIndexOf('\n', at) + 1).trimStart().startsWith('|')
+    const made = wikilink(c, record, label)
+    return inTable ? made.replace('|', '\\|') : made
+  }
+  // Wikilinks and Markdown links in one pass, so that a link made here is not read again.
+  return text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^[\]]*)\]\(([^)\s]+)\)/g, (whole, id, idLabel, label, target, at) => {
+    if (id) {
+      const record = byId(c, id, c.byPath.get(from)?.type)
+      if (!record) throw new Error(`${from}: ${whole} names no one record`)
+      return link(record, idLabel, at)
+    }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return whole
     const path = resolve(dirname(from), decodeURIComponent(target.split('#')[0]))
     const record = c.byPath.get(path)
-    if (record) return wikilink(nameOf(c, record), label)
-    if (!existsSync(path)) throw new Error(`${from}: ${link} leads nowhere`)
+    if (record) return link(record, label, at)
+    if (!existsSync(path)) throw new Error(`${from}: ${whole} leads nowhere`)
     if (statSync(path).isDirectory()) return label
     return `[${label}](https://github.com/osdlc/corpora/blob/main/${relative(ROOT, path)})`
   })
@@ -149,7 +169,7 @@ function note(c, type, r) {
     const convert = (v) => {
       if (ref && (field['x-ref-form'] ?? field.items?.['x-ref-form']) === 'id') {
         const { corpus, record } = lookUp(c, ref, v)
-        if (record.type !== 'sources') return wikilink(nameOf(corpus, record))
+        if (record.type !== 'sources') return wikilink(corpus, record)
         sources.push(record)
         return record.data.url
       }
@@ -194,30 +214,27 @@ function build(c) {
   const license = c.pkg.license.split(' OR ').map((l) => `[${l}](https://spdx.org/licenses/${l}.html)`).join(' or ')
   write(
     join(dir, `${c.title}.md`),
-    `${convertLinks(c, c.root.body, rootPath)}\n\n## This folder\n\nA copy of [\`${c.pkg.name}\`](${c.pkg.homepage}) ${c.pkg.version}, made for a vault. To update it, replace the whole folder. Keep your own notes outside it, and link to these. License: ${license}.\n`,
+    `${convertLinks(c, c.root.body, rootPath)}\n\n## This folder\n\nA copy of [\`${c.pkg.name}\`](${c.pkg.homepage}) ${c.pkg.version}, made for a vault. Keep it at the top of the vault under this name, since its links use both. To update it, replace the whole folder. Keep your own notes outside it, and link to these. License: ${license}.\n`,
   )
-  for (const type of c.types) {
-    const folder = type.name[0].toUpperCase() + type.name.slice(1).replaceAll('-', ' ')
-    for (const r of type.records) write(join(dir, folder, `${nameOf(c, r)}.md`), note(c, type, r))
-  }
+  for (const type of c.types) for (const r of type.records) write(join(OUT, `${pathOf(c, r)}.md`), note(c, type, r))
   return dir
 }
 
 /** Reads the written notes back. `beside` are the drops that `dir` may link into. */
 function check(dir, beside) {
   const files = markdownFiles(dir)
-  const notes = [...files, ...beside.flatMap(markdownFiles)].map((f) => basename(f, '.md'))
+  const notes = new Set([...files, ...beside.flatMap(markdownFiles)].map((f) => relative(OUT, f).replaceAll('\\', '/').slice(0, -3)))
   const errors = files.flatMap((f) => badLinks(readFileSync(f, 'utf8'), notes).map((l) => `${relative(OUT, f)}: ${l}`))
-  const lower = notes.map((n) => n.toLowerCase())
-  for (const n of new Set(lower.filter((x, i) => lower.indexOf(x) !== i))) errors.push(`two notes are named "${n}"`)
   return { files: files.length, errors }
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const packages = process.argv.slice(2).map((p) => load(resolve(p)))
   if (!packages.length) throw new Error('name at least one package, such as food/nutrients')
-  const all = new Set(packages.flatMap((c) => [c, ...Object.values(c.refs)]))
-  const dirs = new Map([...all].map((c) => [c, build(c)]))
+  const all = [...new Set(packages.flatMap((c) => [c, ...Object.values(c.refs)]))]
+  const titles = all.map((c) => c.title.toLowerCase())
+  if (new Set(titles).size < all.length) throw new Error('two corpora have the same title, so they would share a folder')
+  const dirs = new Map(all.map((c) => [c, build(c)]))
   let failed = false
   for (const [c, dir] of dirs) {
     const { files, errors } = check(dir, Object.values(c.refs).map((r) => dirs.get(r)))

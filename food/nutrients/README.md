@@ -41,7 +41,7 @@ Dietary Supplements or the FDA says. Three things to know when you show them:
 ## Put it in a vault
 
 From the repository root, `pnpm install` and `pnpm run vault`. Then copy the folder `dist/vault/Food nutrients`
-into your vault. It holds 129 notes named by title, such as `Vitamin A`, and no research. To add that,
+to the top of your vault and keep its name, since the links in it use that. It holds 129 notes named by title, such as `Vitamin A`, and no research. To add that,
 copy `dist/vault/Food evidence` beside it.
 
 ## Use it from another corpus

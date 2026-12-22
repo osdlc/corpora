@@ -29,7 +29,8 @@ pnpm install
 pnpm run vault
 ```
 
-Then copy `dist/vault/Food nutrients` into your vault. Add `dist/vault/Food evidence` beside it only if you
+Then copy `dist/vault/Food nutrients` to the top of your vault, and keep its name, since the links in it
+use that. Add `dist/vault/Food evidence` beside it only if you
 want the research. It then shows up under each nutrient's backlinks.
 
 **In an app, or to check your own notes.** Take the full package: the records with their schema. None is

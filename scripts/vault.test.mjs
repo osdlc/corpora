@@ -25,8 +25,8 @@ test('a record with no title, and every source, is named by its id', () => {
   assert.deepEqual([...names.values()], ['x', 'usda'])
 })
 
-test('a link must lead to exactly one note', () => {
-  assert.deepEqual(badLinks('[[Iron]] [[iron|x]] [web](https://example.com)', ['Iron']), [])
-  assert.deepEqual(badLinks('[[Zinc]] [x](iron.md)', ['Iron']), ['[[Zinc]]', '[x](iron.md)'])
-  assert.deepEqual(badLinks('[[Iron]]', ['Iron', 'iron']), ['[[Iron]]'])
+test('a link must lead to a note by its path from the top of the vault', () => {
+  const notes = new Set(['Food nutrients/Nutrients/Water', 'Health measures/Measures/Water'])
+  assert.deepEqual(badLinks('[[Food nutrients/Nutrients/Water|Water]] [[Health measures/Measures/Water\\|w]] [web](https://example.com)', notes), [])
+  assert.deepEqual(badLinks('[[Water]] [x](Water.md)', notes), ['[[Water]]', '[x](Water.md)'])
 })
