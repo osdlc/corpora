@@ -80,6 +80,8 @@ aggregation: last
   states the unit it assumes.
 - Changing the unit changes the meaning of every value already written. Convert them, or start a
   new property.
+- Give the note a name that no other note in your vault has, such as `Daily water`. A link holds the name
+  and no folder, so with a second note called `Water` it can land on the wrong one.
 - `direction` is only for showing a trend. Leave it out, or say `none`, for a weight.
 
 The fields `quantity`, `value_type`, `values`, `min`, `max`, `aggregation`, `direction` and

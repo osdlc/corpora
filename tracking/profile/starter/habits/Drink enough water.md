@@ -1,6 +1,6 @@
 ---
 habit_kind: do
-measure: "[[Water]]"
+measure: "[[Daily water]]"
 target: 2
 target_kind: at-least
 times: 1
