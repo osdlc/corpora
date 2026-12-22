@@ -12,18 +12,36 @@ by hand, check it with one command, or load it into an app.
 
 | Kind | What you get | How you use it |
 | --- | --- | --- |
-| **Schemas** | Record types and no records, such as a movie you watched or a book you read | Point your own vault at it and fill in your own notes |
+| **Schema with a small example** | Note types to fill in yourself, such as a movie you watched | Copy its starter folder and write your own notes |
 | **Data** | Records that are the same for everyone, such as nutrients or muscles | Link to them from your notes, or load them into an app |
-| **Research** | The published claim behind a fact in the data, with its source | Read it to check a fact. Install it only if you want it |
+| **Research** | The published claim behind a fact in the data, with its source | Read it to check a fact. Take it only if you want it |
 
 Your own records stay in your own vault or app. Nothing here collects them.
+
+## Two ways to use one
+
+**In your vault.** Take the vault drop: one plain folder of notes, with readable names and links that
+Obsidian follows. There is nothing to install. For now you make it yourself, which needs
+[Node.js](https://nodejs.org) 24 and [pnpm](https://pnpm.io):
+
+```sh
+pnpm install
+pnpm run vault
+```
+
+Then copy `dist/vault/Food nutrients` into your vault. Add `dist/vault/Food evidence` beside it only if you
+want the research. It then shows up under each nutrient's backlinks.
+
+**In an app, or to check your own notes.** Take the full package: the records with their schema. None is
+on npm yet.
 
 ## What is here
 
 | Package | Kind | Holds |
 | --- | --- | --- |
-| [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers for each |
-| [`system-cleanup/profile`](system-cleanup/profile/) | Schemas | Record types for a cited record of where tools and apps keep data that can be reclaimed from disk |
+| [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers, and for 44 of them what they do and what too little or too much causes |
+| [`food/evidence`](food/evidence/) | Research | The 125 claims behind that, each with the words of an NIH or FDA page |
+| [`system-cleanup/profile`](system-cleanup/profile/) | Schema | Record types for a cited record of where tools and apps keep data that can be reclaimed from disk |
 | [`system-cleanup/reference`](system-cleanup/reference/) | Research | That record: 68 package managers, build tools, model runtimes, editors and the like. host-cleaner's plugins are built from it |
 
 [docs/plan.md](docs/plan.md) lists what comes next. [docs/layout.md](docs/layout.md) says how a

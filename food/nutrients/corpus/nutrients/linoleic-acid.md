@@ -1,6 +1,6 @@
 ---
 title: Linoleic acid
-aka:
+aliases:
   - LA
   - "18:2 n-6"
 category: fatty-acid

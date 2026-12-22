@@ -1,6 +1,6 @@
 ---
 title: Water
-aka:
+aliases:
   - Moisture
 category: macronutrient
 unit: g

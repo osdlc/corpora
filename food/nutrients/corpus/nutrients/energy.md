@@ -1,6 +1,6 @@
 ---
 title: Energy
-aka:
+aliases:
   - Calories
 category: energy
 unit: kcal

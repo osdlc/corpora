@@ -1,6 +1,6 @@
 ---
 title: Alpha-linolenic acid
-aka:
+aliases:
   - ALA
   - "18:3 n-3"
 category: fatty-acid

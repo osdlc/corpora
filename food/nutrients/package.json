@@ -16,5 +16,16 @@
     "access": "public"
   },
   "corpus": "corpus",
-  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "vault": {
+    "types": ["nutrients", "nutrient-categories", "sources"],
+    "sections": {
+      "nutrients": [
+        { "heading": "What it does", "text": "role" },
+        { "heading": "Too little", "text": "too_little", "notes": "too_little_notes" },
+        { "heading": "Too much", "text": "too_much", "notes": "too_much_notes" },
+        { "heading": "Upper limits per day", "table": "upper_limits", "columns": { "group": "Group", "amount": "Limit" }, "notes": "upper_limit_notes" }
+      ]
+    }
+  }
 }

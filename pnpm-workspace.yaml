@@ -1,6 +1,7 @@
 # The profiles and corpora are workspace members, so a corpus finds the profile it extends by
-# package name. They hold Markdown and JSON Schema and no code.
+# package name. They hold Markdown and JSON Schema and no code; scripts/ has the one build step.
 packages:
+  - 'food/evidence'
   - 'food/nutrients'
   - 'system-cleanup/profile'
   - 'system-cleanup/reference'

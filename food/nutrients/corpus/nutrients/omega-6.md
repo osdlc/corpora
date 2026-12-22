@@ -1,6 +1,6 @@
 ---
 title: Omega-6 fatty acids
-aka:
+aliases:
   - n-6 fatty acids
 category: fatty-acid
 parent: polyunsaturated-fat

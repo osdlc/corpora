@@ -1,6 +1,6 @@
 ---
 title: Docosahexaenoic acid
-aka:
+aliases:
   - DHA
   - "22:6 n-3"
 category: fatty-acid

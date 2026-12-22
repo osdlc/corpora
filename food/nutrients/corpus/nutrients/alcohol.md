@@ -1,6 +1,6 @@
 ---
 title: Alcohol
-aka:
+aliases:
   - "Alcohol, ethyl"
   - Ethanol
 category: other

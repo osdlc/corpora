@@ -12,8 +12,8 @@ properties:
     description: The name to show.
     type: string
     minLength: 1
-  aka:
-    description: Other names, including the name USDA's table uses where it differs.
+  aliases:
+    description: Other names, including the name USDA's table uses where it differs. Obsidian's own key.
     type: array
     minItems: 1
     uniqueItems: true
@@ -55,6 +55,64 @@ properties:
     description: The Atwater general factor. Omitted when no source we read states one.
     type: number
     minimum: 0
+  role:
+    description: What it does in the body, in our own words. Omitted when no source we read says.
+    type: string
+    minLength: 1
+  too_little:
+    description: What too little of it causes. Read it with too_little_notes.
+    type: string
+    minLength: 1
+  too_little_notes:
+    description: Who and when too_little is about, and how common it is, one point each.
+    $ref: "#/$defs/notes"
+  too_much:
+    description: What too much of it causes, or that no harm is known. Read it with too_much_notes.
+    type: string
+    minLength: 1
+  too_much_notes:
+    description: Who, which form and how much too_much is about, one point each.
+    $ref: "#/$defs/notes"
+  upper_limits:
+    description: >-
+      The most a day that the source advises, one row per group. Read it with upper_limit_notes,
+      which say which intake counts. A group the source sets no limit for has no row.
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [group, from_months, amount]
+      properties:
+        group:
+          description: The group, as the source names it.
+          type: string
+          minLength: 1
+        from_months:
+          description: The youngest age in the group, in months.
+          type: integer
+          minimum: 0
+        to_months:
+          description: The age in months at which the group ends. That age is not in it. Omitted when it has no end.
+          type: integer
+          minimum: 1
+        stage:
+          description: Set when the row is only for people who are pregnant or breastfeeding.
+          enum: [pregnant, breastfeeding, pregnant-or-breastfeeding]
+        amount:
+          description: The limit per day, in this record's unit.
+          type: number
+          exclusiveMinimum: 0
+  upper_limit_notes:
+    description: Which intake the limits count, and who they are not for, one point each.
+    $ref: "#/$defs/notes"
+  research:
+    description: >-
+      The web page with the claims and quotes behind role, too_little, too_much and upper_limits.
+      A plain address, so this corpus does not need the research. Omitted when there is none.
+    type: string
+    format: uri
+    pattern: "^https://"
   sort_order:
     description: Its place in a list of all nutrients. A child comes after its parent.
     type: integer
@@ -65,6 +123,16 @@ properties:
     minItems: 1
     uniqueItems: true
     items: { type: string, x-ref: sources, x-ref-form: id }
+dependentRequired:
+  too_little_notes: [too_little]
+  too_much_notes: [too_much]
+  upper_limits: [upper_limit_notes]
+$defs:
+  notes:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items: { type: string, minLength: 1 }
 ---
 
 # Nutrients
@@ -77,5 +145,9 @@ frontmatter is the schema and the only list of the fields. The rules a descripti
   none does, leave the field out.
 - `parent` says that the amount is counted inside the parent's amount. The totals of a parent's
   children need not add up to it.
+- `too_little`, `too_much` and `upper_limits` are never shown without their notes. The notes hold
+  the limits the source puts on the claim.
+- Each of them, and `role`, has a statement in `food/evidence` that holds the same words and the
+  quotes behind them. Change both together.
 - The body says what the number measures when a name alone would mislead, such as folate in dietary
   folate equivalents.

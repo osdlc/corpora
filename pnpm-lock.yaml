@@ -11,6 +11,18 @@ importers:
       '@osdlc/corpus-schema':
         specifier: ^0.9.0
         version: 0.9.0
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
+
+  food/evidence:
+    devDependencies:
+      '@osdlc/corpus-food-nutrients':
+        specifier: workspace:*
+        version: link:../nutrients
+      '@osdlc/corpus-profile-claims':
+        specifier: ^0.3.0
+        version: 0.3.0
 
   food/nutrients: {}
 

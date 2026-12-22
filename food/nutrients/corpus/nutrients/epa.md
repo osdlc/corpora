@@ -1,6 +1,6 @@
 ---
 title: Eicosapentaenoic acid
-aka:
+aliases:
   - EPA
   - "20:5 n-3"
 category: fatty-acid

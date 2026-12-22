@@ -13,3 +13,5 @@ food data uses for them. A food corpus names a nutrient by its slug and keeps th
 - [Nutrient categories](nutrient-categories/): the nine kinds, such as
   [vitamin](nutrient-categories/vitamin.md).
 - [Sources](sources/): where every value came from, and under which license.
+
+What a note says about health is general information, not medical advice.
