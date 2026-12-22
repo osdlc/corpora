@@ -23,4 +23,4 @@ sources:
 
 # Jump height
 
-Not `height`, which in the tracking types is how tall someone is.
+Not `height`, which in the health types is how tall someone is.
