@@ -27,6 +27,8 @@ importers:
         specifier: workspace:*
         version: link:../profile
 
+  tracking/profile: {}
+
 packages:
 
   '@osdlc/corpus-profile-claims@0.3.0':

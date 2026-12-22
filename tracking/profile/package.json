@@ -1,0 +1,20 @@
+{
+  "name": "@osdlc/corpus-profile-tracking",
+  "version": "0.1.0",
+  "description": "Record types for what people track about their own days, for corpus-schema: daily notes, measures, habits, sleep, moods and body measurements. Made to be filled in by hand in Obsidian or an app like it.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "tracking/profile"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/tracking/profile#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus-profile", "quantified-self", "tracking", "obsidian", "habits", "sleep", "mood", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
+}

@@ -3,3 +3,4 @@
 packages:
   - 'system-cleanup/profile'
   - 'system-cleanup/reference'
+  - 'tracking/profile'
