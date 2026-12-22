@@ -1,24 +1,43 @@
-# models
+# corpora
 
-This repository is a holding pen. It is where the shared models will live once they have
-matured: the profiles, the packs and the starter corpora that the sdlc product and other tools
-build on.
+Open schemas and data for tracking your life and keeping what you know: food, fitness, health, media
+and more. They are for quantified self communities, for people who keep notes in Obsidian or an app
+like it, and for the developers of tracking apps.
 
-For now the work happens in [osdlc/osdlc](https://github.com/osdlc/osdlc). The models are
-developed there, beside `corpus-schema` and the sdlc product that uses them, so that a change that
-crosses them is one pull request. A model package moves here when it nears 1.0 and releases on its
-own. [osdlc/osdlc#789](https://github.com/osdlc/osdlc/pull/789) records the decision and the plan.
+Everything here is a [corpus-schema](https://github.com/osdlc/osdlc/blob/main/packages/conformance/corpus-schema/SPEC.md)
+corpus: a folder of plain Markdown files with typed frontmatter. You can open it in Obsidian, edit it
+by hand, check it with one command, or load it into an app.
 
-Please open issues and pull requests in osdlc/osdlc, not here.
+## Three kinds of package
+
+| Kind | What you get | How you use it |
+| --- | --- | --- |
+| **Schemas** | Record types and no records, such as a movie you watched or a book you read | Point your own vault at it and fill in your own notes |
+| **Data** | Records that are the same for everyone, such as nutrients or muscles | Link to them from your notes, or load them into an app |
+| **Research** | The published claim behind a fact in the data, with its source | Read it to check a fact. Install it only if you want it |
+
+Your own records stay in your own vault or app. Nothing here collects them.
 
 ## What is here
 
-- [`system-cleanup/profile`](system-cleanup/profile/) (`@osdlc/corpus-profile-system-cleanup`): record types for a
-  cited record of where tools and apps keep data that can be reclaimed from disk, built on the
-  claims profile.
-- [`system-cleanup/reference`](system-cleanup/reference/): that record. 68 stores (package
-  managers, toolchain managers, build tools and SDKs, OS package managers, model runtimes and
-  hubs, container runtimes and editors), each asked six questions, every answer backed by quotes
-  checked against their pages. host-cleaner's plugins are built from it.
+| Package | Kind | Holds |
+| --- | --- | --- |
+| [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers for each |
+| [`system-cleanup/profile`](system-cleanup/profile/) | Schemas | Record types for a cited record of where tools and apps keep data that can be reclaimed from disk |
+| [`system-cleanup/reference`](system-cleanup/reference/) | Research | That record: 68 package managers, build tools, model runtimes, editors and the like. host-cleaner's plugins are built from it |
 
-Check them with `pnpm install` and `pnpm run validate` at the root.
+[docs/plan.md](docs/plan.md) lists what comes next. [docs/layout.md](docs/layout.md) says how a
+package is laid out, for anyone adding one.
+
+## Check them
+
+```sh
+pnpm install
+pnpm run validate
+```
+
+## License
+
+Each package names its own license, since data from different places comes under different terms. A
+package that says `MIT OR Apache-2.0` is under [LICENSE-MIT](LICENSE-MIT) or
+[LICENSE-APACHE](LICENSE-APACHE), whichever you prefer.
