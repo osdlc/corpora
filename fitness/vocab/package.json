@@ -1,0 +1,26 @@
+{
+  "name": "@osdlc/corpus-fitness-vocab",
+  "version": "0.1.0",
+  "description": "A shared vocabulary for workouts, as corpus-schema records: what can be measured, ways of measuring, activity kinds, equipment and movement patterns, with the identifiers that Apple HealthKit, Android Health Connect and Garmin FIT use.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "fitness/vocab"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/fitness/vocab#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "fitness", "workout", "exercise", "quantified-self", "healthkit", "health-connect", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "peerDependencies": {
+    "@osdlc/corpus-profile-tracking": "^0.1.0"
+  },
+  "devDependencies": {
+    "@osdlc/corpus-profile-tracking": "workspace:*"
+  }
+}
