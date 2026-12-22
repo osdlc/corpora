@@ -95,6 +95,6 @@ template leaves properties blank until you fill them in.
 - A checkbox answers "did it happen?". Ticked is yes and unticked is no. A blank or missing
   property means that it was not recorded, which is not the same as no.
 - `sleep_start` to `sleep_score` describe the night that ended on this day.
-- Track something several times a day, or with more detail, in a note of its own:
-  [sleep](../sleep-sessions/sleep-sessions.schema.md), [mood](../moods/moods.schema.md) or
-  [body](../body-measurements/body-measurements.schema.md). The property names are the same there.
+- One value a day is enough for most people. For several a day, or for more detail, the
+  [health profile](https://github.com/osdlc/corpora/tree/main/health/profile) has notes for sleep, mood
+  and body measurements. The property names are the same there.

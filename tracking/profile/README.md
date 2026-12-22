@@ -1,7 +1,7 @@
 # @osdlc/corpus-profile-tracking
 
-Record types for what people track about their own days: daily notes, measures, habits, sleep, moods
-and body measurements. They are for quantified self communities, for people who track in Obsidian or
+Record types for tracking anything about your own days: daily notes, habits, and measures, which say
+what a number means. They are for quantified self communities, for people who track in Obsidian or
 an app like it, and for the developers of tracking apps.
 
 The profile holds types and no records. Your records stay in your own vault.
@@ -13,11 +13,13 @@ The profile holds types and no records. Your records stay in your own vault.
 | [`days`](corpus/_schema/days/days.schema.md) | Your daily note. What you track once a day is a property of it. |
 | [`measures`](corpus/_schema/measures/measures.schema.md) | What a property means: its unit, its scale, how to add it up. One note for each thing you track. |
 | [`habits`](corpus/_schema/habits/habits.schema.md) | Something you want to do often, or to stop doing. |
-| [`sleep-sessions`](corpus/_schema/sleep-sessions/sleep-sessions.schema.md) | One night or one nap, with more detail than a daily note. |
-| [`moods`](corpus/_schema/moods/moods.schema.md) | How you felt, at a moment or over a day. |
-| [`body-measurements`](corpus/_schema/body-measurements/body-measurements.schema.md) | A weigh-in, or a round with the tape measure. |
 
 Start with `days` alone. The others are there for when a daily note is not enough.
+
+A daily note holds one weight, one mood and one night's sleep a day. For more than that,
+[the health profile](https://github.com/osdlc/corpora/tree/main/health/profile) has a note for each
+night, each mood and each time you measure yourself. It uses the same property names. This profile needs
+nothing from it.
 
 ## Start in Obsidian
 
@@ -66,7 +68,7 @@ x-extends: tracking/days
   property still blank.
 - **Your own properties are welcome.** The types are open.
 - **One name, one meaning.** Obsidian gives a property one type across the whole vault. So `mood`,
-  `weight` or `sleep_duration` follows the same rule in every type here.
+  `weight` or `sleep_duration` follows the same rule in every type here, and in the health profile.
 - **A unit is said once.** `weight` is in kg, unless your vault has a measure for it that says `lb`.
 - **Blank is not no.** An unticked checkbox says that it did not happen. A blank one says that nobody
   recorded it.
