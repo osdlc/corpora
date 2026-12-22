@@ -69,5 +69,4 @@ properties:
 One record per time you measured, for people who take more than a weight or do it more than once a
 day. For a weight a day, the daily note's `weight` is enough.
 
-Blood pressure, heart rate and lab results are not here. They belong with a catalog of health
-measures, which is not started.
+Blood pressure, heart rate and lab results are not here. They get types of their own later.

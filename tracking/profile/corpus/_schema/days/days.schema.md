@@ -79,8 +79,8 @@ properties:
     exclusiveMinimum: 0
   hrv:
     description: >-
-      Heart rate variability, in ms. Apple reports SDNN and most others RMSSD, which do not
-      compare. The measure for it says which.
+      Heart rate variability, in ms. Watches report SDNN or RMSSD, which do not compare. The
+      measure for it says which.
     type: [number, "null"]
     exclusiveMinimum: 0
 ---
