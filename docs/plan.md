@@ -32,8 +32,9 @@ Each area is worked on separately, so its rows can move independently of the oth
 | Food | [`food/evidence`](../food/evidence/) | Research | The 125 claims behind those 44, with the words of the page | NIH and FDA pages, public domain | Built, not published |
 | Food | `food/usda-fdc` | Data | About 8,300 USDA foods, with nutrients per 100 g and portions, and the builder that makes them | USDA FoodData Central, CC0 | Next. Its builder needs to download from fdc.nal.usda.gov |
 | Food | `food/open-food-facts` | Data | A small slice of packaged foods | ODbL, share-alike, so it stays apart from every other corpus | Optional, later |
-| Tracking | Common tracking types | Schema with a small example | Types for what people track, such as daily notes, sleep, weight, mood and habits | Ours | Started |
-| Tracking | Health measures | Data | Lab tests, vitals and body measures, their units, and the panels that group them | LOINC codes as ids. LOINC's terms are to be read first | Started, with the tracking types |
+| Tracking | `tracking/profile` | Schema with a small example | The types that work for anything: daily notes, habits, and measures, which say what a property means | Ours | Started |
+| Health | `health/profile` | Schema with a small example | Types for sleep, mood and body measurements | Ours | Started |
+| Health | `health/measures` | Data | 115 measures, such as vitals, body measures and lab tests, with their units, and 8 panels that group them | US public domain pages for units. Our own slugs as ids. No LOINC codes yet, since they come with license terms | Started |
 | Media | Movies and other media | Schema with a small example | Types for what people watch, read, play and listen to | Ours | Started |
 | Fitness | Muscles | Data, with research | Muscles, muscle groups and body regions, with ids in the standard anatomies | A source with a clear license for each part | Started |
 | Fitness | Fitness vocabulary | Data | What a workout can measure, ways of measuring, equipment, movement patterns, activity kinds | Written here from the fitness plan. The existing lists wait for the owner | Started |

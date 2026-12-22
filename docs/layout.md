@@ -95,7 +95,7 @@ A package can say how its drop is made, under `vault` in `package.json`. All of 
 ## Folders
 
 ```text
-<topic>/                    food, fitness, media, tracking
+<topic>/                    food, fitness, health, media, tracking
   profile/                  schemas that people fill in, with starter/
   <name>/                   data, one folder per corpus: food/nutrients
   evidence/                 research behind the topic's data, when there is any
