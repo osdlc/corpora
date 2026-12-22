@@ -12,6 +12,17 @@ importers:
         specifier: ^0.9.0
         version: 0.9.0
 
+  fitness/evidence:
+    devDependencies:
+      '@osdlc/corpus-muscles':
+        specifier: workspace:*
+        version: link:../muscles
+      '@osdlc/corpus-profile-claims':
+        specifier: ^0.3.0
+        version: 0.3.0
+
+  fitness/muscles: {}
+
   system-cleanup/profile:
     devDependencies:
       '@osdlc/corpus-profile-claims':

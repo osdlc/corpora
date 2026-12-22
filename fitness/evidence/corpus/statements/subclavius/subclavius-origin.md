@@ -1,0 +1,33 @@
+---
+title: "Subclavius: origin"
+muscle: subclavius
+field: origin
+status: current
+proposition:
+  subject: subclavius
+  predicate: origin
+  object: First rib and its cartilage
+direction: supports
+strength: moderate
+hasEvidenceLines:
+  - hasEvidenceItems:
+      - "[gray-subclavius-origin](../../study-results/grays-anatomy/subclavius/gray-subclavius-origin.md)"
+    directionOfEvidenceProvided: supports
+    strengthOfEvidenceProvided: moderate
+    description: The textbook says so.
+  - hasEvidenceItems:
+      - "[uberon-subclavius](../../study-results/uberon/uberon-subclavius.md)"
+    directionOfEvidenceProvided: supports
+    strengthOfEvidenceProvided: weak
+    description: "Uberon names the same bone or structure: rib 1."
+contributions:
+  - contributor:
+      name: fitness research
+      agentType: software
+    activityType: created
+    date: "2026-12-22T00:00:00Z"
+---
+
+# Subclavius: origin
+
+First rib and its cartilage
