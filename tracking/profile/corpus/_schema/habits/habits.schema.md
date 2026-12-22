@@ -17,7 +17,7 @@ properties:
   measure:
     description: >-
       For a habit with an amount, a wikilink to the note of the measure that holds it, such as
-      Water.
+      Daily water. The file name alone, with no folder.
     type: [string, "null"]
     x-ref: measures
     x-ref-form: wikilink

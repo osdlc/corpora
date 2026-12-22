@@ -59,11 +59,11 @@ Needs: **S** a schema to fill in, **D** data that is the same for everyone, **R*
 | 1 | Daily note | S | Obsidian's daily notes and property types | Drafted, `days` |
 | 2 | Measures: what a property means | S, D, and R for reference ranges | UCUM units. HealthKit, Health Connect and LOINC ids | Schema drafted, `measures`. Data is `health/measures` and the fitness dimensions |
 | 3 | Exercise and workouts | S, D, R | HealthKit, Health Connect, FIT | [Planned](https://github.com/osdlc/osdlc/blob/main/docs/planning/fitness-corpora.md). See below |
-| 4 | Sleep | S, and R for how much sleep people need | IEEE 1752.1, HealthKit and Health Connect stages | Drafted, `sleep-sessions` |
-| 5 | Weight and body size | S | HealthKit, Health Connect, Open mHealth | Drafted, `body-measurements` |
+| 4 | Sleep | S, and R for how much sleep people need | IEEE 1752.1, HealthKit and Health Connect stages | Drafted in the health profile, `sleep-sessions` |
+| 5 | Weight and body size | S | HealthKit, Health Connect, Open mHealth | Drafted in the health profile, `body-measurements` |
 | 6 | Habits | S | The dates list above. Times per period, as in Loop Habit Tracker | Drafted, `habits` |
-| 7 | Mood | S, and later D for emotion words | Apple's State of Mind. Daylio's five steps | Drafted, `moods` |
-| 8 | Food | D, and S for a meal log | USDA FoodData Central | Data is under way in `food/`. The meal log is next here |
+| 7 | Mood | S, and later D for emotion words | Apple's State of Mind. Daylio's five steps | Drafted in the health profile, `moods` |
+| 8 | Food | D, and S for a meal log | USDA FoodData Central | Data is under way in `food/`. The meal log is next |
 | 9 | Blood pressure, heart rate, lab results | S, D, R | LOINC, FHIR vital signs, Health Connect | Next. See below |
 | 10 | Movies, books and other media | S | | Under way in its own area |
 | 11 | Symptoms and medicines | S, D, R | Symptom Ontology, RxNorm, HealthKit severities. Their terms are to be read first | Later |
@@ -82,16 +82,25 @@ It is the most tracked thing of all, so soon:
 
 1. **Now:** the fitness vocabulary (dimensions, ways of measuring, activity kinds). It waits for
    nothing.
-2. **Then:** a workout log type in this profile. It needs the ways of measuring, not the exercises,
+2. **Then:** a workout log type. It needs the ways of measuring, not the exercises,
    since an exercise can be a plain name at first.
 3. **When muscles are in:** the exercises.
 
-### Where health measures go
+### What goes in tracking, and what in health
 
-- **The catalog is data**, in `health/measures`: what each vital sign, lab test and body measure is,
-  its unit, its outside ids, and which ones are taken together. Each fact comes from a public page.
-- **The readings are schemas**, in this profile: a blood pressure reading, a set of lab results.
+Settled by the owner on 2026-12-22:
+
+- **Tracking holds what works for anything**, in `tracking/profile`: the daily note, habits, and
+  measures.
+- **Health holds the notes about a body**, in `health/profile`: sleep, mood and body measurements now, and
+  blood pressure readings and lab results next.
+- **The catalog of health measures is data**, in `health/measures`: what each vital sign, lab test and
+  body measure is, its unit, its outside ids, and which ones are taken together. Each fact comes from a
+  public page.
 - **Reference ranges are research.** They depend on age, sex and the lab, so each needs its source.
+
+Health builds on tracking, and tracking never needs health. The daily note keeps its own `weight`, `mood`
+and `sleep_duration`, since one value a day needs no other note.
 
 ## One system of measurement
 

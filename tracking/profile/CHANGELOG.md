@@ -2,5 +2,4 @@
 
 ## 0.1.0
 
-Not published yet. The first types: `days`, `measures`, `habits`, `sleep-sessions`, `moods` and
-`body-measurements`.
+Not published yet. The first types: `days`, `measures` and `habits`.
