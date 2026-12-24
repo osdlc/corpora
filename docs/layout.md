@@ -42,7 +42,7 @@ type in `templates/`, and a few examples. It is written by hand, since nothing i
 For data and research it is generated:
 
 ```sh
-pnpm run vault          # writes dist/vault/<Title>/ for every package that the script names
+pnpm run vault          # writes dist/vault/<Title>/ for every data and research package
 ```
 
 `scripts/vault.mjs` makes these changes, then reads the notes back and fails if a link leads
@@ -187,7 +187,9 @@ Statements in a research package are the exception. The claims profile nests its
 
 ## Adding it to the repository
 
-1. Add the folder to `pnpm-workspace.yaml`, and its `corpus` to the `validate` script in
-   `package.json`. Add a data or research package to the `vault` script too.
-2. Run `pnpm install`, then `pnpm run validate`.
+1. Add the folder. The workspace, the checks, the vault drops, the site and the release all find it there,
+   so it is listed nowhere.
+2. Run `pnpm install`, which adds it to the lockfile, then `pnpm run validate`.
 3. Add a row to the table in the root README.
+
+[releasing.md](releasing.md) says what happens to it then, and how to pick a version for a later change.

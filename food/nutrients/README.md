@@ -9,8 +9,6 @@ corpus. It holds no foods. A food corpus or an app names a nutrient by its slug 
 It is a **data** package and works alone. The quotes behind what it says of each nutrient are in a
 separate one, [`@osdlc/corpus-food-evidence`](../evidence/), and nothing here needs them.
 
-The package is not published yet.
-
 ## What is in it
 
 | Type | Records | Holds |
@@ -36,7 +34,7 @@ Dietary Supplements or the FDA says. Three things to know when you show them:
   the source puts on the claim. The upper limit for magnesium, for one, does not count food.
 - **It is general information, not medical advice.** The pages are written for the public in the United
   States.
-- **`research`** is the web address of the claims and quotes. It works once the research is on `main`.
+- **`research`** is the web address of the claims and quotes.
 
 ## Put it in a vault
 

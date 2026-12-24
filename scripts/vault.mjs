@@ -1,7 +1,8 @@
 // Makes the vault drop of one or more packages: a plain folder of notes to copy into an Obsidian
 // vault. docs/layout.md, "The vault drop", has the rules this follows.
 //
-//   node scripts/vault.mjs food/nutrients food/evidence
+//   node scripts/vault.mjs                    every data and research package that is not private
+//   node scripts/vault.mjs food/nutrients     one package, and those it names
 //
 // Writes dist/vault/<the corpus's title>/ for each package, then reads the notes back and fails
 // when a link does not lead to a note. Links carry the path from the top of the vault, since two
@@ -10,8 +11,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync,
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse, stringify } from 'yaml'
+import { findPackages, ROOT } from './packages.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'dist/vault')
 
 /** Types whose notes keep their slug as the file name. */
@@ -229,8 +230,11 @@ function check(dir, beside) {
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const packages = process.argv.slice(2).map((p) => load(resolve(p)))
-  if (!packages.length) throw new Error('name at least one package, such as food/nutrients')
+  const named = process.argv.slice(2).map((p) => load(resolve(p)))
+  // A package of schemas holds no records. Its starter/ is what people copy.
+  const packages = named.length
+    ? named
+    : findPackages().filter((p) => !p.manifest.private).map((p) => load(join(ROOT, p.dir))).filter((c) => c.types.length)
   const all = [...new Set(packages.flatMap((c) => [c, ...Object.values(c.refs)]))]
   const titles = all.map((c) => c.title.toLowerCase())
   if (new Set(titles).size < all.length) throw new Error('two corpora have the same title, so they would share a folder')

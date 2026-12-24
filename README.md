@@ -33,8 +33,9 @@ Then copy `dist/vault/Food nutrients` to the top of your vault, and keep its nam
 use that. Add `dist/vault/Food evidence` beside it only if you
 want the research. It then shows up under each nutrient's backlinks.
 
-**In an app, or to check your own notes.** Take the full package: the records with their schema. None is
-on npm yet.
+**In an app, or to check your own notes.** Take the full package: the records with their schema. Each
+release is on npm, with a git tag and release notes here. [docs/releasing.md](docs/releasing.md) says what a
+version number promises.
 
 ## What is here
 
@@ -42,11 +43,19 @@ on npm yet.
 | --- | --- | --- |
 | [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers, and for 44 of them what they do and what too little or too much causes |
 | [`food/evidence`](food/evidence/) | Research | The 125 claims behind that, each with the words of an NIH or FDA page |
+| [`tracking/profile`](tracking/profile/) | Schema | Daily notes, habits, and measures, which say what a number in your notes means |
+| [`health/profile`](health/profile/) | Schema | Notes for sleep, moods and body measurements |
+| [`health/measures`](health/measures/) | Data | 115 things a person can measure about their health, each with a stable slug, its units and its name at Apple and Google, and 8 panels that group them |
+| [`fitness/muscles`](fitness/muscles/) | Data | 250 muscles, and the groups that people train and log them by |
+| [`fitness/evidence`](fitness/evidence/) | Research | The 677 claims behind the muscles, with the words of a book or paper |
+| [`fitness/vocab`](fitness/vocab/) | Data | What a workout can measure, 132 kinds of activity, 117 kinds of equipment and more |
+| [`media/profile`](media/profile/) | Schema | Films, shows, books, games, albums and podcasts, and a log of each time through one |
 | [`system-cleanup/profile`](system-cleanup/profile/) | Schema | Record types for a cited record of where tools and apps keep data that can be reclaimed from disk |
 | [`system-cleanup/reference`](system-cleanup/reference/) | Research | That record: 68 package managers, build tools, model runtimes, editors and the like. host-cleaner's plugins are built from it |
 
-[docs/plan.md](docs/plan.md) lists what comes next. [docs/layout.md](docs/layout.md) says how a
-package is laid out, for anyone adding one.
+All of them can be browsed at <https://osdlc.github.io/corpora/>. [docs/plan.md](docs/plan.md) lists what
+comes next. [docs/layout.md](docs/layout.md) says how a package is laid out, for anyone adding one, and
+[docs/releasing.md](docs/releasing.md) how one is versioned and released.
 
 ## Check them
 

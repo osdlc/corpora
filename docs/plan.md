@@ -28,16 +28,16 @@ Each area is worked on separately, so its rows can move independently of the oth
 
 | Area | Package | Kind | Holds | Source and license | State |
 | --- | --- | --- | --- | --- | --- |
-| Food | [`food/nutrients`](../food/nutrients/) | Data | 74 nutrients, their units, Daily Values and outside ids. For 44 of them, what they do, and what too little or too much causes | USDA (CC0), FDA and NIH (public domain). Ours: MIT OR Apache-2.0 | Built, not published |
-| Food | [`food/evidence`](../food/evidence/) | Research | The 125 claims behind those 44, with the words of the page | NIH and FDA pages, public domain | Built, not published |
+| Food | [`food/nutrients`](../food/nutrients/) | Data | 74 nutrients, their units, Daily Values and outside ids. For 44 of them, what they do, and what too little or too much causes | USDA (CC0), FDA and NIH (public domain). Ours: MIT OR Apache-2.0 | Built |
+| Food | [`food/evidence`](../food/evidence/) | Research | The 125 claims behind those 44, with the words of the page | NIH and FDA pages, public domain | Built |
 | Food | `food/usda-fdc` | Data | About 8,300 USDA foods, with nutrients per 100 g and portions, and the builder that makes them | USDA FoodData Central, CC0 | Next. Its builder needs to download from fdc.nal.usda.gov |
 | Food | `food/open-food-facts` | Data | A small slice of packaged foods | ODbL, share-alike, so it stays apart from every other corpus | Optional, later |
-| Tracking | `tracking/profile` | Schema with a small example | The types that work for anything: daily notes, habits, and measures, which say what a property means | Ours | Started |
-| Health | `health/profile` | Schema with a small example | Types for sleep, mood and body measurements | Ours | Started |
-| Health | `health/measures` | Data | 115 measures, such as vitals, body measures and lab tests, with their units, and 8 panels that group them | US public domain pages for units. Our own slugs as ids. No LOINC codes yet, since they come with license terms | Started |
-| Media | Movies and other media | Schema with a small example | Types for what people watch, read, play and listen to | Ours | Started |
-| Fitness | Muscles | Data, with research | Muscles, muscle groups and body regions, with ids in the standard anatomies | A source with a clear license for each part | Started |
-| Fitness | Fitness vocabulary | Data | What a workout can measure, ways of measuring, equipment, movement patterns, activity kinds | Written here from the fitness plan. The existing lists wait for the owner | Started |
+| Tracking | [`tracking/profile`](../tracking/profile/) | Schema with a small example | The types that work for anything: daily notes, habits, and measures, which say what a property means | Ours | Built |
+| Health | [`health/profile`](../health/profile/) | Schema with a small example | Types for sleep, mood and body measurements | Ours | Built |
+| Health | [`health/measures`](../health/measures/) | Data | 115 measures, such as vitals, body measures and lab tests, with their units, and 8 panels that group them | US public domain pages for units. Our own slugs as ids. No LOINC codes yet, since they come with license terms | Built |
+| Media | [`media/profile`](../media/profile/) | Schema with a small example | Types for what people watch, read, play and listen to | Ours | Built |
+| Fitness | [`fitness/muscles`](../fitness/muscles/), with [`fitness/evidence`](../fitness/evidence/) | Data, with research | Muscles, muscle groups and body regions, with ids in the standard anatomies | A source with a clear license for each part | Built |
+| Fitness | [`fitness/vocab`](../fitness/vocab/) | Data | What a workout can measure, ways of measuring, equipment, movement patterns, activity kinds | Written here from the fitness plan. The existing lists wait for the owner | Built |
 | Fitness | Exercises | Data, with research | Exercises, the muscles each one works, equipment, and how each is measured | Waits for muscles and the vocabulary | Planned |
 
 ## How people get one
@@ -77,8 +77,8 @@ Here:
   rules.
 - **Tools** come from npm at a released version, not from the workspace. A corpus that needs a change
   to `corpus-schema` waits for its release.
-- **Publishing** is not set up here. Before the first release, this repository needs a publish
-  workflow and npm has to be told to trust it for each package.
+- **Publishing** is from here too. Each package has its own version, and npm has to be told once to trust
+  this repository for it. [releasing.md](releasing.md) has the steps.
 - **Provenance** on npm will name this repository. No planned corpus has been published from osdlc/osdlc,
   so nothing has to be renamed.
 - **The corpus standard** (osdlc task 90) is not written. Until it is, a corpus here follows the

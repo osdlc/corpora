@@ -8,7 +8,7 @@ corpus built on the claims profile, `@osdlc/corpus-profile-claims`.
 It is a **research** package. It points at [`@osdlc/corpus-food-nutrients`](../nutrients/), which does not need
 it. Take this one only when you want to see why the data says what it says.
 
-It is general information for the public, not medical advice. The package is not published yet.
+It is general information for the public, not medical advice.
 
 ## What is in it
 
