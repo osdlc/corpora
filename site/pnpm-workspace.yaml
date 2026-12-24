@@ -1,0 +1,4 @@
+# The site is a workspace of its own, with its own lockfile, so checking a corpus at the root does
+# not install Astro.
+packages:
+  - '.'
