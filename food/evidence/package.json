@@ -1,0 +1,32 @@
+{
+  "name": "@osdlc/corpus-food-evidence",
+  "version": "0.1.0",
+  "description": "The research behind the food data, as corpus-schema records: what each nutrient does, what too little or too much of it causes, and the words of the page that says so. Built on the claims profile.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "food/evidence"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/food/evidence#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "claims", "evidence", "nutrition", "nutrients", "food", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "peerDependencies": {
+    "@osdlc/corpus-food-nutrients": "^0.1.0",
+    "@osdlc/corpus-profile-claims": "^0.3.0"
+  },
+  "devDependencies": {
+    "@osdlc/corpus-food-nutrients": "workspace:*",
+    "@osdlc/corpus-profile-claims": "^0.3.0"
+  },
+  "vault": {
+    "types": ["statements", "study-results", "documents"],
+    "omit": { "statements": ["notes"], "study-results": ["quotes", "table"] }
+  }
+}

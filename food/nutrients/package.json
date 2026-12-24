@@ -1,0 +1,31 @@
+{
+  "name": "@osdlc/corpus-food-nutrients",
+  "version": "0.1.0",
+  "description": "The nutrients that foods are measured for, as corpus-schema records: a stable slug for each, its unit, its US Daily Value, and the identifiers that USDA FoodData Central and Open Food Facts use for it.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "food/nutrients"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/food/nutrients#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "nutrition", "nutrients", "food", "fooddata-central", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "vault": {
+    "types": ["nutrients", "nutrient-categories", "sources"],
+    "sections": {
+      "nutrients": [
+        { "heading": "What it does", "text": "role" },
+        { "heading": "Too little", "text": "too_little", "notes": "too_little_notes" },
+        { "heading": "Too much", "text": "too_much", "notes": "too_much_notes" },
+        { "heading": "Upper limits per day", "table": "upper_limits", "columns": { "group": "Group", "amount": "Limit" }, "notes": "upper_limit_notes" }
+      ]
+    }
+  }
+}
