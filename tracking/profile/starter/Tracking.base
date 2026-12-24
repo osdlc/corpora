@@ -1,0 +1,18 @@
+views:
+  - type: table
+    name: Days
+    filters:
+      and:
+        - 'file.folder.endsWith("days")'
+    order:
+      - file.name
+      - mood
+      - energy
+      - sleep_duration
+      - sleep_quality
+      - steps
+      - weight
+      - water
+    sort:
+      - property: file.name
+        direction: DESC
