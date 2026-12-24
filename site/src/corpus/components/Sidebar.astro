@@ -1,0 +1,39 @@
+---
+// The navigation of one corpus: the way back to the index, its home, its fields and its records.
+import { getSite } from '@osdlc/corpus-site'
+import { BASE, schemaUrl } from '../../../lib/address.mjs'
+import { current as currentPackage } from '../../../lib/shared.mjs'
+
+const { active = null } = Astro.props
+const site = getSite()
+const entry = currentPackage()
+const current = (name) => (active === name ? 'page' : undefined)
+const count = new Intl.NumberFormat(site.locale)
+---
+
+<div class="cs-sidebar">
+  <nav aria-label="Corpus">
+    <a class="all-corpora" href={BASE}>← All corpora</a>
+    <ul class="cs-nav-list">
+      <li><a class="cs-nav-link" href={site.homeUrl} aria-current={current('home')}>Overview</a></li>
+      <li><a class="cs-nav-link" href={schemaUrl(entry.dir)} aria-current={current('schema')}>Fields</a></li>
+    </ul>
+    {
+      site.types.length > 0 && (
+        <>
+          <p class="cs-nav-heading" id="cs-nav-types">{entry.kind === 'schema' ? 'Example' : 'Records'}</p>
+          <ul class="cs-nav-list" aria-labelledby="cs-nav-types">
+            {site.types.map((type) => (
+              <li>
+                <a class="cs-nav-link" href={type.url} aria-current={current(type.slug)}>
+                  <span>{type.label}</span>
+                  <span class="cs-nav-count">{count.format(type.count)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </nav>
+</div>

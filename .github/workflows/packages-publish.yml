@@ -1,0 +1,43 @@
+# Releases the schemas and corpora with Changesets on every push to main: validate.yml, then the
+# release workflow of osdlc/osdlc, which publishes each version not on npm yet, tags it
+# `<name>@<version>` with a GitHub release, and opens or updates the Version Packages pull request
+# while changesets are pending. docs/releasing.md has the steps.
+#
+# npm auth is trusted publishing (OIDC) only, with provenance. Each package's trusted publisher on
+# npmjs.com names this file, so it keeps its name.
+#
+# The Version Packages pull request is opened by a GitHub App, whose key is in the release-plz
+# environment. The key is passed by name too, since a reusable workflow otherwise reads it as empty.
+name: packages-publish
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: packages-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/validate.yml
+
+  release:
+    needs: verify
+    permissions:
+      contents: write
+      id-token: write
+    uses: osdlc/osdlc/.github/workflows/ts-packages-release.yml@0ef690013a925d68bfa78eedcb33fcdd31850a63 # main, 2026-12-23
+    with:
+      app-client-id: ${{ vars.RELEASE_PLZ_APP_CLIENT_ID }}
+      # The packages hold Markdown and JSON Schema and no code.
+      ts-checks: false
+      # Every <topic>/<name>/, so a new corpus needs no change here. site/ has no package at this
+      # depth. The packages of node_modules/ match too, and are on npm.
+      package-globs: '*/*'
+    secrets:
+      RELEASE_PLZ_APP_PRIVATE_KEY: ${{ secrets.RELEASE_PLZ_APP_PRIVATE_KEY }}
