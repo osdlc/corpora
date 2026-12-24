@@ -6,8 +6,6 @@ way. An app that reads one person's log can then read anyone's.
 
 It holds types and no titles. You add the works you care about yourself.
 
-Not published to npm yet.
-
 ## The idea
 
 The work is one note. Each time through it is another.
@@ -94,9 +92,9 @@ uses: [media/*]
 ---
 ```
 
-The starter has one already. Until the package is on npm, copy this package's `corpus/` folder to sit
-beside your notes and name it by path, as the starter does: `media: ../corpus`. Then, in the folder of
-notes, run:
+The starter has one already. That name finds the package where npm installed it. To install nothing, copy
+this package's `corpus/` folder to sit beside your notes and name it by path, as the starter does:
+`media: ../corpus`. Then, in the folder of notes, run:
 
 ```sh
 npx @osdlc/corpus-schema validate --strict .
