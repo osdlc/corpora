@@ -1,0 +1,21 @@
+---
+title: Gray on the insertion of Pectoralis major
+kind: book
+observed: "2026-12-22"
+specifiedBy: "[Read Gray's Anatomy](../../../methods/read-grays-anatomy.md)"
+reportedIn:
+  - "[Anatomy of the Human Body](../../../documents/grays-anatomy-1918.md)"
+locator: p. 436
+excerpt:
+  exact: is inserted into the crest of the greater tubercle of the humerus
+contributions:
+  - contributor:
+      name: fitness research
+      agentType: software
+    activityType: created
+    date: "2026-12-22T00:00:00Z"
+---
+
+# Gray on the insertion of Pectoralis major
+
+> is inserted into the crest of the greater tubercle of the humerus

@@ -1,0 +1,28 @@
+{
+  "name": "@osdlc/corpus-fitness-evidence",
+  "version": "0.1.0",
+  "description": "The research behind the fitness data, as corpus-schema records: each claim about a muscle, and the words in a book or paper that back it. Built on the claims profile.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "fitness/evidence"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/fitness/evidence#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "claims", "evidence", "muscles", "anatomy", "fitness", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "peerDependencies": {
+    "@osdlc/corpus-muscles": "^0.1.0",
+    "@osdlc/corpus-profile-claims": "^0.3.0"
+  },
+  "devDependencies": {
+    "@osdlc/corpus-muscles": "workspace:*",
+    "@osdlc/corpus-profile-claims": "^0.3.0"
+  }
+}

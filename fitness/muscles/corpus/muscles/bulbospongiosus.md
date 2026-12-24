@@ -1,0 +1,18 @@
+---
+title: Bulbospongiosus
+latin: Musculus bulbospongiosus
+kind: muscle
+region: core
+groups:
+  - pelvic-floor
+trainable: false
+uberon_id: "UBERON:0011389"
+fma_id: "FMA:19729"
+wikipedia: "https://en.wikipedia.org/wiki/Bulbospongiosus_muscle"
+sources:
+  - uberon
+---
+
+# Bulbospongiosus
+
+One of the pelvic floor muscles. Only its names and ids are here so far, not where it attaches or what it does.

@@ -1,0 +1,20 @@
+{
+  "name": "@osdlc/corpus-muscles",
+  "version": "0.1.0",
+  "description": "The muscles of the human body, the groups that people train and log them by, and what each one does, as corpus-schema records: a stable slug for each, where it attaches, its nerves and joint actions, and the ids that other data uses for it.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "fitness/muscles"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/fitness/muscles#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "muscles", "anatomy", "fitness", "quantified-self", "obsidian", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
+}

@@ -1,0 +1,34 @@
+---
+title: "Scalenes: actions"
+muscle: scalenes
+field: actions
+status: current
+proposition:
+  subject: scalenes
+  predicate: actions
+  object:
+    - neck-lateral-flexion
+    - neck-flexion
+    - rib-elevation
+direction: supports
+strength: moderate
+hasEvidenceLines:
+  - hasEvidenceItems:
+      - "[gray-actions-scalene](../../study-results/grays-anatomy/gray-actions-scalene.md)"
+      - "[gray-actions-scalene2](../../study-results/grays-anatomy/gray-actions-scalene2.md)"
+    directionOfEvidenceProvided: supports
+    strengthOfEvidenceProvided: moderate
+    description: The textbook names these movements.
+contributions:
+  - contributor:
+      name: fitness research
+      agentType: software
+    activityType: created
+    date: "2026-12-22T00:00:00Z"
+---
+
+# Scalenes: actions
+
+- neck-lateral-flexion
+- neck-flexion
+- rib-elevation
