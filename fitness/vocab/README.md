@@ -8,8 +8,6 @@ corpus of plain Markdown notes.
 It holds no exercises and nobody's workouts. An exercise list, a workout log or an app names a record
 by its slug (`reps-load`, `running`, `barbell`), so data from different places lines up.
 
-The package is not published yet.
-
 ## What is in it
 
 | Type | Records | Holds |
