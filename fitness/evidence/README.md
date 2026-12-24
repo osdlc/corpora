@@ -8,8 +8,6 @@ corpus built on the claims profile, `@osdlc/corpus-profile-claims`.
 It points at [`@osdlc/corpus-muscles`](../muscles). That package does not need this one, so install
 this only when you want to see why a value is what it is.
 
-The package is not published yet.
-
 ## What is in it
 
 | Type | Records | Holds |

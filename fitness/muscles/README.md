@@ -9,8 +9,6 @@ corpus. A workout log, an exercise list or an app names a muscle or a group by i
 It works alone. The quotes behind it are in a separate package,
 [`@osdlc/corpus-fitness-evidence`](../evidence), and nothing here needs them.
 
-The package is not published yet.
-
 ## What is in it
 
 | Type | Records | Holds |
