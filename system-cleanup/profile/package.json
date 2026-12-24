@@ -1,5 +1,6 @@
 {
   "name": "@osdlc/corpus-profile-system-cleanup",
+  "private": true,
   "version": "0.1.0",
   "description": "The system cleanup profile for corpus-schema: record types for a cited record of where tools and apps keep data that can be reclaimed from disk (stores, subjects, statements, study results), built on the claims profile.",
   "license": "MIT OR Apache-2.0",

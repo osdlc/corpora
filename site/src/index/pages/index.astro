@@ -1,0 +1,122 @@
+---
+// The index: every schema, corpus and research package, by topic.
+import '@osdlc/corpus-site/corpus-site.css'
+import '../../site.css'
+import { BASE, corpusUrl, REPO, schemaUrl, sourceUrl } from '../../../lib/address.mjs'
+import { catalog, inWords, KINDS } from '../../../lib/shared.mjs'
+import { siteConfig } from '../../../lib/config.mjs'
+
+const entries = catalog()
+const count = new Intl.NumberFormat('en')
+const topics = [...new Set(entries.map((entry) => entry.topic))]
+const order = Object.keys(KINDS)
+const inTopic = (topic) =>
+  entries
+    .filter((entry) => entry.topic === topic)
+    .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || (a.title < b.title ? -1 : 1))
+const kinds = order.filter((kind) => entries.some((entry) => entry.kind === kind))
+
+/** What a package holds, largest first: "74 nutrients, 45 sources" or "Types: days, habits". */
+const holds = (entry) =>
+  entry.kind === 'schema'
+    ? `Types: ${entry.types.map((type) => type.label.toLowerCase()).join(', ')}`
+    : entry.types
+        .filter((type) => type.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .map((type) => `${count.format(type.count)} ${type.label.toLowerCase()}`)
+        .join(', ')
+const title = 'corpora'
+const description = 'Open schemas and data for tracking your life and keeping what you know: food, fitness, health, media and more.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('cs-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="cs-skip" href="#main">Skip to content</a>
+    <header class="cs-header">
+      <a class="cs-site-title" href={BASE}>{title}</a>
+      <a class="index-source" href={REPO}>GitHub</a>
+    </header>
+    <main id="main" class="index">
+      <header class="cs-page-head">
+        <h1>Schemas and corpora</h1>
+        <p class="cs-lead">{description}</p>
+        <div class="kinds" role="group" aria-label="Show" hidden>
+          <button type="button" data-kind="" aria-pressed="true">All {entries.length}</button>
+          {
+            kinds.map((kind) => (
+              <button type="button" data-kind={kind} data-help={KINDS[kind].help} aria-pressed="false">
+                {KINDS[kind].plural} {entries.filter((entry) => entry.kind === kind).length}
+              </button>
+            ))
+          }
+        </div>
+        <p class="kind-help" aria-live="polite"></p>
+      </header>
+      {
+        topics.map((topic) => (
+          <section class="topic" aria-labelledby={`topic-${topic}`}>
+            <h2 id={`topic-${topic}`}>{inWords(topic)}</h2>
+            <ul class="entries">
+              {inTopic(topic).map((entry) => (
+                <li data-kind={entry.kind}>
+                  <article class="entry">
+                    <h3>
+                      <a href={corpusUrl(entry.dir)}>{entry.title}</a>
+                      <span class="cs-badge" data-color={KINDS[entry.kind].color} title={KINDS[entry.kind].help}>{KINDS[entry.kind].label}</span>
+                    </h3>
+                    <p>{siteConfig(entry).description}</p>
+                    <p class="holds">{holds(entry)}</p>
+                    <p class="links">
+                      <a href={corpusUrl(entry.dir)}>{entry.kind !== 'schema' ? 'Browse' : entry.records > 0 ? 'See the example' : 'Open'}</a>
+                      <a href={schemaUrl(entry.dir)}>Fields</a>
+                      <a href={sourceUrl(entry.dir)}>GitHub</a>
+                    </p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </main>
+    <script is:inline>
+      ;(() => {
+        // The kind chosen is in the address, so a filtered index can be shared.
+        const group = document.querySelector('.kinds')
+        const help = document.querySelector('.kind-help')
+        const buttons = [...group.querySelectorAll('button')]
+        const show = (kind) => {
+          const chosen = buttons.find((button) => button.dataset.kind === kind) ?? buttons[0]
+          for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen))
+          help.textContent = chosen.dataset.help ?? ''
+          for (const item of document.querySelectorAll('.entries > li'))
+            item.hidden = chosen.dataset.kind !== '' && item.dataset.kind !== chosen.dataset.kind
+          for (const topic of document.querySelectorAll('.topic'))
+            topic.hidden = topic.querySelector('.entries > li:not([hidden])') === null
+        }
+        group.hidden = false
+        group.addEventListener('click', (event) => {
+          const button = event.target.closest('button')
+          if (button === null) return
+          const kind = button.dataset.kind
+          history.replaceState(null, '', kind === '' ? location.pathname : `?kind=${kind}`)
+          show(kind)
+        })
+        show(new URLSearchParams(location.search).get('kind') ?? '')
+      })()
+    </script>
+  </body>
+</html>

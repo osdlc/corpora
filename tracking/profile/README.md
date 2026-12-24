@@ -48,8 +48,8 @@ uses: tracking/*
 ---
 ```
 
-The package is not on npm yet. Until it is, copy its `corpus/` folder to sit beside your notes and name it
-by path, as the starter does: `tracking: ../corpus`. Then, in the folder of notes, run
+That name finds the package where npm installed it. To install nothing, copy its `corpus/` folder to sit
+beside your notes and name it by path, as the starter does: `tracking: ../corpus`. Then, in the folder of notes, run
 `npx @osdlc/corpus-schema validate .`
 
 Notes in `days/`, `habits/` and the rest are then checked against the types. To keep a folder name
