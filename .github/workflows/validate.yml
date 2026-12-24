@@ -1,11 +1,11 @@
 # Validates every profile and corpus in this repository with corpus-schema, and fails on a warning
-# as well as an error. Actions are pinned to the same commits osdlc/osdlc uses.
+# as well as an error. packages-publish.yml calls it on every push to main, before a release.
+# Actions are pinned to the same commits osdlc/osdlc uses.
 name: validate
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read

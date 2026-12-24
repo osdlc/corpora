@@ -1,0 +1,13 @@
+---
+// The foot of every page of a corpus: its package, its license and where its files are.
+import { sourceUrl } from '../../../lib/address.mjs'
+import { current } from '../../../lib/shared.mjs'
+
+const entry = current()
+---
+
+<footer class="cs-footer">
+  <p>
+    {entry.package}{entry.version && ` ${entry.version}`}{entry.license && ` · ${entry.license}`} · <a href={sourceUrl(entry.dir)}>Files on GitHub</a>
+  </p>
+</footer>

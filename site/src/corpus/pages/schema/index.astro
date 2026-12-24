@@ -1,0 +1,30 @@
+---
+// The types of the corpus, each a link to its fields.
+import { Layout } from 'virtual:corpus-site/components'
+import { schemaUrl } from '../../../../lib/address.mjs'
+import { current } from '../../../../lib/shared.mjs'
+
+const entry = current()
+---
+
+<Layout title="Fields" active="schema">
+  <header class="cs-page-head">
+    <h1>Fields</h1>
+    <p class="cs-lead">The types of {entry.title}, and the fields a note of each one has.</p>
+  </header>
+  <ul class="cs-types">
+    {
+      entry.types.map((type) => (
+        <li>
+          <article class="cs-type-card">
+            <h3>
+              <a href={schemaUrl(entry.dir, type.name)}>{type.label}</a>
+              <span class="cs-type-count">{type.fields.length} fields</span>
+            </h3>
+            {type.description && <p>{type.description}</p>}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>
