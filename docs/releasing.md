@@ -57,7 +57,8 @@ that is already on npm is skipped.
 
 ## Adding a package
 
-The release finds every package in `pnpm-workspace.yaml`, so there is nothing to register here. A
+There is nothing to register. The workspace, `pnpm run validate` and the release find every
+`<topic>/<name>/` that has a `package.json`. Run `pnpm install` so that the lockfile has it too. A
 new package starts at `0.1.0`, with a CHANGELOG entry for it written by hand and no changeset.
 
 npm lets a workflow publish only a package that exists, so the owner puts each new one there once.

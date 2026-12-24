@@ -15,6 +15,48 @@ importers:
         specifier: ^0.9.0
         version: 0.9.1
 
+  fitness/evidence:
+    devDependencies:
+      '@osdlc/corpus-muscles':
+        specifier: workspace:*
+        version: link:../muscles
+      '@osdlc/corpus-profile-claims':
+        specifier: ^0.3.0
+        version: 0.3.0
+
+  fitness/muscles: {}
+
+  fitness/vocab:
+    devDependencies:
+      '@osdlc/corpus-profile-tracking':
+        specifier: workspace:*
+        version: link:../../tracking/profile
+
+  food/evidence:
+    devDependencies:
+      '@osdlc/corpus-food-nutrients':
+        specifier: workspace:*
+        version: link:../nutrients
+      '@osdlc/corpus-profile-claims':
+        specifier: ^0.3.0
+        version: 0.3.0
+
+  food/nutrients: {}
+
+  health/measures:
+    devDependencies:
+      '@osdlc/corpus-profile-tracking':
+        specifier: workspace:*
+        version: link:../../tracking/profile
+
+  health/profile:
+    devDependencies:
+      '@osdlc/corpus-profile-tracking':
+        specifier: workspace:*
+        version: link:../../tracking/profile
+
+  media/profile: {}
+
   system-cleanup/profile:
     devDependencies:
       '@osdlc/corpus-profile-claims':
@@ -29,6 +71,8 @@ importers:
       '@osdlc/corpus-profile-system-cleanup':
         specifier: workspace:*
         version: link:../profile
+
+  tracking/profile: {}
 
 packages:
 

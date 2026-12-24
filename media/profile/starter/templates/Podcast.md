@@ -1,0 +1,12 @@
+---
+title:
+year:
+host:
+publisher:
+feed_url:
+genres:
+image:
+status:
+rating:
+last:
+---

@@ -1,0 +1,49 @@
+properties:
+  file.name:
+    displayName: Name
+  note.last:
+    displayName: Last finished
+  note.episode_end:
+    displayName: To episode
+views:
+  - type: table
+    name: Films
+    filters:
+      and:
+        - 'file.folder.endsWith("films")'
+    order:
+      - file.name
+      - year
+      - director
+      - runtime
+      - status
+      - rating
+      - last
+  - type: table
+    name: Up next
+    filters:
+      and:
+        - status == "planned"
+    order:
+      - file.name
+      - year
+      - genres
+      - file.folder
+  - type: table
+    name: Log
+    filters:
+      and:
+        - 'file.folder.endsWith("logs")'
+    order:
+      - date
+      - work
+      - rating
+      - repeat
+      - season
+      - episode
+      - episode_end
+      - medium
+      - with
+    sort:
+      - property: date
+        direction: DESC

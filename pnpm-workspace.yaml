@@ -1,5 +1,5 @@
-# The profiles and corpora are workspace members, so a corpus finds the profile it extends by
-# package name. They hold Markdown and JSON Schema and no code.
+# Every <topic>/<name>/ with a package.json is a member, so a new package is not listed anywhere, and
+# a corpus finds the one it builds on by package name. They hold Markdown and JSON Schema and no code.
+# site/ is a workspace of its own.
 packages:
-  - 'system-cleanup/profile'
-  - 'system-cleanup/reference'
+  - '*/*'

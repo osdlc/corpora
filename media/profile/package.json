@@ -1,0 +1,20 @@
+{
+  "name": "@osdlc/corpus-profile-media",
+  "version": "0.1.0",
+  "description": "The media profile for corpus-schema: record types for a personal log of films, shows, books, games, albums and podcasts, with the work kept apart from each time you watched, read, played or heard it. Flat frontmatter for Obsidian.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "media/profile"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/media/profile#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus-profile", "media", "movies", "books", "quantified-self", "obsidian", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "starter/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]
+}
