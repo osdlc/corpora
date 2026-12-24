@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "validate": "corpus-schema validate --strict system-cleanup/profile/corpus system-cleanup/reference/corpus",
+    "validate": "node scripts/validate.mjs",
     "version-packages": "changeset version && pnpm install --lockfile-only"
   },
   "devDependencies": {
