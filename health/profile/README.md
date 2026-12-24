@@ -63,8 +63,8 @@ uses: [health/*, tracking/*]
 ---
 ```
 
-Neither package is on npm yet. Until they are, copy the `corpus/` folder of each to sit near your notes and
-name it by path. Then run `npx @osdlc/corpus-schema validate .` in the folder of notes.
+Those names find the packages where npm installed them. To install nothing, copy the `corpus/` folder of each
+to sit near your notes and name it by path. Then run `npx @osdlc/corpus-schema validate .` in the folder of notes.
 
 Nothing is required, a blank property is fine, and so is any property of your own.
 

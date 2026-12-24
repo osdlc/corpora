@@ -5,8 +5,7 @@ cholesterol. Each has a stable slug, a unit, the factor to the other unit people
 that Apple HealthKit and Android Health Connect give it. An app that takes its measures from here can
 store a weight, a night's sleep and a lab result in the same way.
 
-It holds no one's readings and no normal ranges, and nothing in it is medical advice. The package is
-not published yet.
+It holds no one's readings and no normal ranges, and nothing in it is medical advice.
 
 ## What is in it
 
