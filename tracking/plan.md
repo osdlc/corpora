@@ -57,14 +57,14 @@ Needs: **S** a schema to fill in, **D** data that is the same for everyone, **R*
 | | Type | Needs | Lines up with | State |
 | --- | --- | --- | --- | --- |
 | 1 | Daily note | S | Obsidian's daily notes and property types | Drafted, `days` |
-| 2 | Measures: what a property means | S, D, and R for reference ranges | UCUM units. HealthKit, Health Connect and LOINC ids | Schema drafted, `measures`. Data is `health/measures` and the fitness dimensions |
+| 2 | Measures: what a property means | S, D, and R for reference ranges | UCUM units. HealthKit, Health Connect and LOINC ids | Drafted: the schema is `measures`, and the data is [`health/measures`](../health/measures/) and the fitness dimensions |
 | 3 | Exercise and workouts | S, D, R | HealthKit, Health Connect, FIT | [Planned](https://github.com/osdlc/osdlc/blob/main/docs/planning/fitness-corpora.md). See below |
-| 4 | Sleep | S, and R for how much sleep people need | IEEE 1752.1, HealthKit and Health Connect stages | Drafted in the health profile, `sleep-sessions` |
-| 5 | Weight and body size | S | HealthKit, Health Connect, Open mHealth | Drafted in the health profile, `body-measurements` |
+| 4 | Sleep | S, and R for how much sleep people need | IEEE 1752.1, HealthKit and Health Connect stages | Drafted in [the health profile](../health/profile/), `sleep-sessions` |
+| 5 | Weight and body size | S | HealthKit, Health Connect, Open mHealth | Drafted in [the health profile](../health/profile/), `body-measurements` |
 | 6 | Habits | S | The dates list above. Times per period, as in Loop Habit Tracker | Drafted, `habits` |
-| 7 | Mood | S, and later D for emotion words | Apple's State of Mind. Daylio's five steps | Drafted in the health profile, `moods` |
+| 7 | Mood | S, and later D for emotion words | Apple's State of Mind. Daylio's five steps | Drafted in [the health profile](../health/profile/), `moods` |
 | 8 | Food | D, and S for a meal log | USDA FoodData Central | Data is under way in `food/`. The meal log is next |
-| 9 | Blood pressure, heart rate, lab results | S, D, R | LOINC, FHIR vital signs, Health Connect | Next. See below |
+| 9 | Blood pressure, heart rate, lab results | S, D, R | LOINC, FHIR vital signs, Health Connect | The catalog is drafted, in [`health/measures`](../health/measures/). The types for readings are next, in the health profile |
 | 10 | Movies, books and other media | S | | Under way in its own area |
 | 11 | Symptoms and medicines | S, D, R | Symptom Ontology, RxNorm, HealthKit severities. Their terms are to be read first | Later |
 | 12 | Time spent | S | TaskNotes time entries, iCalendar | Later |
@@ -92,9 +92,9 @@ Settled by the owner on 2026-12-22:
 
 - **Tracking holds what works for anything**, in `tracking/profile`: the daily note, habits, and
   measures.
-- **Health holds the notes about a body**, in `health/profile`: sleep, mood and body measurements now, and
+- **Health holds the notes about a body**, in [`health/profile`](../health/profile/): sleep, mood and body measurements now, and
   blood pressure readings and lab results next.
-- **The catalog of health measures is data**, in `health/measures`: what each vital sign, lab test and
+- **The catalog of health measures is data**, in [`health/measures`](../health/measures/): what each vital sign, lab test and
   body measure is, its unit, its outside ids, and which ones are taken together. Each fact comes from a
   public page.
 - **Reference ranges are research.** They depend on age, sex and the lab, so each needs its source.

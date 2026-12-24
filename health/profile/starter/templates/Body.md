@@ -1,0 +1,16 @@
+---
+date:
+time:
+weight:
+height:
+body_fat:
+lean_mass:
+waist:
+hips:
+chest:
+neck:
+upper_arm:
+thigh:
+calf:
+recorded_by:
+---

@@ -1,0 +1,26 @@
+{
+  "name": "@osdlc/corpus-health-measures",
+  "version": "0.1.0",
+  "description": "What a person can measure about their body and health, as corpus-schema records: vitals, body measures, activity, sleep and common lab tests, each with a stable slug, its unit, a factor to the other unit people use, and the names Apple HealthKit and Android Health Connect give it.",
+  "license": "MIT OR Apache-2.0",
+  "author": "sksizer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osdlc/corpora.git",
+    "directory": "health/measures"
+  },
+  "homepage": "https://github.com/osdlc/corpora/tree/main/health/measures#readme",
+  "bugs": "https://github.com/osdlc/osdlc/issues",
+  "keywords": ["corpus-schema", "corpus", "quantified-self", "health", "vitals", "lab-tests", "units", "healthkit", "health-connect", "markdown"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "corpus": "corpus",
+  "files": ["corpus/", "README.md", "LICENSE-MIT", "LICENSE-APACHE"],
+  "peerDependencies": {
+    "@osdlc/corpus-profile-tracking": "^0.1.0"
+  },
+  "devDependencies": {
+    "@osdlc/corpus-profile-tracking": "workspace:*"
+  }
+}
