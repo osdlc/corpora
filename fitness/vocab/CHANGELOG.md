@@ -2,4 +2,4 @@
 
 ## 0.1.0
 
-Not published yet. The first version.
+The first version.
