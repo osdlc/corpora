@@ -1,0 +1,141 @@
+/* What the index and the corpus pages add to corpus-site's own stylesheet. */
+.all-corpora {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: var(--cs-small);
+  white-space: nowrap;
+}
+
+/* The index */
+.index-source {
+  margin-left: auto;
+}
+.index {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.5rem;
+}
+.kinds button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--cs-border-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--cs-text);
+  font: inherit;
+  font-size: var(--cs-small);
+  cursor: pointer;
+}
+.kinds button:hover {
+  background: var(--cs-bg-hover);
+}
+.kinds button:focus-visible {
+  outline: 2px solid var(--cs-focus);
+  outline-offset: 2px;
+}
+.kinds button[aria-pressed='true'] {
+  border-color: var(--cs-accent);
+  background: var(--cs-accent-soft);
+  color: var(--cs-text-strong);
+}
+.kind-help {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--cs-muted);
+  font-size: var(--cs-small);
+}
+.topic h2 {
+  margin: 2.25rem 0 0.75rem;
+  color: var(--cs-text-strong);
+  font-size: 1.25rem;
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+}
+.entry h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.entry p {
+  margin: 0;
+  font-size: var(--cs-small);
+}
+.entry .holds {
+  color: var(--cs-muted);
+}
+.entry .links {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* The fields of a schema */
+.schema-fields {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cs-small);
+}
+.schema-fields th,
+.schema-fields td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--cs-border);
+  text-align: left;
+  vertical-align: top;
+}
+.schema-fields th[scope='row'] {
+  font-weight: 400;
+}
+.schema-fields .needed {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--cs-muted);
+  font-family: var(--cs-font);
+  font-size: var(--cs-smaller);
+}
+.schema-fields code + code {
+  margin-left: 0.25rem;
+}
+@media (max-width: 40rem) {
+  .schema-fields thead {
+    display: none;
+  }
+  .schema-fields tr {
+    display: block;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--cs-border);
+  }
+  .schema-fields th,
+  .schema-fields td {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+}

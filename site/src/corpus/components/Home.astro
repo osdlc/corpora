@@ -1,0 +1,68 @@
+---
+// The first page of one corpus: what it is, then its records, or for a schema package its types and
+// the example.
+import { getSite, renderMarkdown } from '@osdlc/corpus-site'
+import { schemaUrl, sourceUrl } from '../../../lib/address.mjs'
+import { current, KINDS } from '../../../lib/shared.mjs'
+
+const site = getSite()
+const entry = current()
+const kind = KINDS[entry.kind]
+const count = new Intl.NumberFormat(site.locale)
+const problems = [...site.model.errors, ...site.model.warnings]
+const about = renderMarkdown(site, site.intro ?? '', site.model.rootFile ?? 'README.md')
+---
+
+<header class="cs-page-head">
+  <h1>{site.title}</h1>
+  <ul class="cs-meta">
+    <li><span class="cs-badge" data-color={kind.color} title={kind.help}>{kind.label}</span></li>
+    <li>
+      {
+        entry.kind === 'schema'
+          ? `${entry.types.length} types${entry.records > 0 ? `, ${count.format(entry.records)} example notes` : ''}`
+          : `${count.format(entry.records)} records`
+      }
+    </li>
+    <li><a href={`${sourceUrl(entry.dir)}#readme`}>How to use it</a></li>
+    {problems.length > 0 && <li><span class="cs-badge" data-color="red">{problems.length} problems in the check</span></li>}
+  </ul>
+</header>
+
+<div class="cs-prose markdown-render" set:html={about} />
+
+{
+  entry.kind === 'schema' && (
+    <section aria-labelledby="types">
+      <h2 id="types" class="cs-section-title">Types</h2>
+      <ul class="cs-types">
+        {entry.types.map((type) => (
+          <li>
+            <article class="cs-type-card">
+              <h3><a href={schemaUrl(entry.dir, type.name)}>{type.label}</a></h3>
+              {type.description && <p>{type.description}</p>}
+            </article>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  site.types.length > 0 && (
+    <section aria-labelledby="records">
+      <h2 id="records" class="cs-section-title">{entry.kind === 'schema' ? 'The example' : 'Records'}</h2>
+      <ul class="cs-types">
+        {site.types.map((type) => (
+          <li>
+            <article class="cs-type-card">
+              <h3><a href={type.url}>{type.label}</a> <span class="cs-type-count">{count.format(type.count)}</span></h3>
+              {type.blurb && entry.kind !== 'schema' && <p>{type.blurb}</p>}
+            </article>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

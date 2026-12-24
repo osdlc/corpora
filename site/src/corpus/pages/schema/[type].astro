@@ -1,0 +1,81 @@
+---
+// One type: every field with what it means and what it may hold, then the schema file's own text.
+import { getSite, renderMarkdown } from '@osdlc/corpus-site'
+import { Layout } from 'virtual:corpus-site/components'
+import { corpusUrl, linkSchemas, schemaUrl, sourceUrl } from '../../../../lib/address.mjs'
+import { current, inWords } from '../../../../lib/shared.mjs'
+
+export const getStaticPaths = () => current().types.map((type) => ({ params: { type: type.name } }))
+
+const entry = current()
+const type = entry.types.find((one) => one.name === Astro.params.type)
+const site = getSite()
+const about = type.about === '' ? null : renderMarkdown(site, linkSchemas(type.about, entry.dir), 'README.md')
+const required = type.fields.filter((field) => field.required)
+const fields = [...required, ...type.fields.filter((field) => !field.required)]
+---
+
+<Layout title={`${type.label}: fields`} description={type.description ?? undefined} active="schema" wide>
+  <header class="cs-page-head">
+    <p class="cs-crumbs"><a href={schemaUrl(entry.dir)}>Fields</a></p>
+    <h1>{type.label}</h1>
+    {type.description && <p class="cs-lead">{type.description}</p>}
+    <ul class="cs-meta">
+      <li>{fields.length} fields, {required.length} required</li>
+      {type.count > 0 && <li><a href={`${corpusUrl(entry.dir)}${type.slug}/`}>{entry.kind === 'schema' ? 'See the example' : 'Browse the records'}</a></li>}
+      {type.source && <li><a href={sourceUrl(type.source)}>Schema file</a></li>}
+      {
+        type.extends.length > 0 && (
+          <li>
+            Builds on{' '}
+            {type.extends.map((parent, i) => (
+              <>
+                {i > 0 && ', '}
+                {parent.dir ? <a href={schemaUrl(parent.dir, parent.type)}>{inWords(parent.type).toLowerCase()}</a> : <code>{parent.type}</code>}
+              </>
+            ))}
+          </li>
+        )
+      }
+    </ul>
+  </header>
+  <table class="schema-fields">
+    <thead>
+      <tr><th scope="col">Field</th><th scope="col">Holds</th><th scope="col">Meaning</th></tr>
+    </thead>
+    <tbody>
+      {
+        fields.map((field) => (
+          <tr id={field.name}>
+            <th scope="row">
+              <code>{field.name}</code>
+              {field.required && <span class="needed">required</span>}
+            </th>
+            <td>
+              {field.ref ? (
+                <>
+                  {field.ref.list ? 'links to ' : 'a link to '}
+                  {field.ref.targets.length === 0 && 'another note'}
+                  {field.ref.targets.map((target, i) => (
+                    <>
+                      {i > 0 && ' or '}
+                      {target.dir ? <a href={schemaUrl(target.dir, target.type)}>{inWords(target.type).toLowerCase()}</a> : inWords(target.type).toLowerCase()}
+                    </>
+                  ))}
+                </>
+              ) : (
+                <>
+                  {field.value.type}
+                  {field.value.values.length > 0 && ': '}
+                  {field.value.values.map((value) => <code>{value}</code>)}
+                </>
+              )}
+            </td>
+            <td>{(field.description ?? '').split('`').map((part, i) => (i % 2 === 1 ? <code>{part}</code> : part))}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {about && <section class="cs-body cs-prose markdown-render" set:html={about} />}
+</Layout>
