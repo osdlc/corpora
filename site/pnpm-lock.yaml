@@ -12,11 +12,11 @@ importers:
         specifier: 7.0.3
         version: 7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1)
       '@osdlc/corpus-schema':
-        specifier: ^0.9.0
-        version: 0.9.1
+        specifier: ^0.10.0
+        version: 0.10.0
       '@osdlc/corpus-site':
         specifier: ^0.2.0
-        version: 0.2.0(@astrojs/vue@7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1))(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)
+        version: 0.2.1(@astrojs/vue@7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1))(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)
       astro:
         specifier: 7.4.7
         version: 7.4.7(yaml@2.9.1)
@@ -532,13 +532,13 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
 
-  '@osdlc/corpus-schema@0.9.1':
-    resolution: {integrity: sha512-qHLXm3L8jk1/o5IB18+ENZXnjtgT2R9m7wD1nWSLR9nJvW6aaHRfjsc30nIs+LjHp6Hg7gkkAYZRts07OsV//g==}
+  '@osdlc/corpus-schema@0.10.0':
+    resolution: {integrity: sha512-whgrPTib9cnn80lZSEBwvthwVuRAQ1Bitjbuqf2VYl1SobgUpqNyFwhFOI9MWw5Vz/LhhotF8FYHujsRGt8m5Q==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@osdlc/corpus-site@0.2.0':
-    resolution: {integrity: sha512-bkkmsz9IPAnjbz6vnBUpPqvJLZ/+CMnpD/DBg62/WdWBVEkeyjPSgimzK8rn66K0zZbxB5utPG4+Q2SPRArL8g==}
+  '@osdlc/corpus-site@0.2.1':
+    resolution: {integrity: sha512-lhJnNhs1EXaJrg5Tjn50NwPMzKJoRNzPD0a+CE3FFMpK7/v5lnZY7LP14vlAzSlYc05rjSrrrNveyLEZHaGu5Q==}
     engines: {node: '>=22'}
     peerDependencies:
       '@astrojs/vue': ^7.0.0
@@ -549,8 +549,8 @@ packages:
     resolution: {integrity: sha512-gCzQ1zV9WjBM23Cuqi1zQXErHmCwP2/vUaUwx7twm5X1PzH+vu6PxMgWd8iswJHkPV/h7s8jKywQjYrtEbgIig==}
     engines: {node: '>=22'}
 
-  '@osdlc/markdown-link@0.12.1':
-    resolution: {integrity: sha512-xCq2MBrSj3ihFUcBStybZSken7EbnKKUGBiK9YcpLDyfI37+8b6HRFYf6oRF4SMyeQ4dluVFgq/R83dRLXAXPw==}
+  '@osdlc/markdown-link@0.12.2':
+    resolution: {integrity: sha512-QZ0FzLYocEPRkZ+/5zXh09ct298yk00vkZxrE6qqLpI0aCVmaAXPT7h5y2+dfIM5RGiE1uAvJYsA1bAVp0y1FQ==}
     engines: {node: '>=22'}
 
   '@osdlc/markdown-render@0.8.6':
@@ -565,8 +565,8 @@ packages:
       mermaid:
         optional: true
 
-  '@osdlc/markdown-tags@0.4.5':
-    resolution: {integrity: sha512-mZYiAZtFuPSKHii+qGxT1q975brOR34WKEyd9g7s9Cedb+pOogiXQsS+TTadyO3s2ZVM7hYAIWWa+a80ezgoBA==}
+  '@osdlc/markdown-tags@0.4.6':
+    resolution: {integrity: sha512-hLNuMQ4PwyuFnJzoww9TRXYbCbzku/9f4SGq20BIKHINl1D2zYITCj+YGMn4nCfcfbLjo6xSGU/3yI0WQOMJEg==}
     engines: {node: '>=22'}
 
   '@oslojs/encoding@1.1.0':
@@ -847,8 +847,8 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
-  '@ungap/structured-clone@1.4.0':
-    resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
+  '@ungap/structured-clone@1.4.1':
+    resolution: {integrity: sha512-Xbfi8Fb8nlnv2fxnjYiTB2lBaeXxMK6v7n+mQsSAZ6F1I8GA8Bv5j01/rjIPswXU2tRL34ZdWBqMYDpGxPpNcA==}
 
   '@vitejs/plugin-vue-jsx@5.1.8':
     resolution: {integrity: sha512-thinM+LxD/qo44VU30UQutsWn5SHHna0HSCVT2ZR6dlVZb/eh/N3AvlbQnoLqC6VFdb2FGCmmA0XJmQZ8ZLgvw==}
@@ -2613,18 +2613,18 @@ snapshots:
       '@tybys/wasm-util': 0.11.3
     optional: true
 
-  '@osdlc/corpus-schema@0.9.1':
+  '@osdlc/corpus-schema@0.10.0':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.3
-      '@osdlc/markdown-link': 0.12.1
+      '@osdlc/markdown-link': 0.12.2
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       yaml: 2.9.1
 
-  '@osdlc/corpus-site@0.2.0(@astrojs/vue@7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1))(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)':
+  '@osdlc/corpus-site@0.2.1(@astrojs/vue@7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1))(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)':
     dependencies:
       '@astrojs/vue': 7.0.3(astro@7.4.7(yaml@2.9.1))(vue@3.5.45)(yaml@2.9.1)
-      '@osdlc/corpus-schema': 0.9.1
+      '@osdlc/corpus-schema': 0.10.0
       '@osdlc/frontmatter-lossless': 1.1.3
       '@osdlc/markdown-render': 0.8.6
       astro: 7.4.7(yaml@2.9.1)
@@ -2637,12 +2637,12 @@ snapshots:
 
   '@osdlc/frontmatter-lossless@1.1.3': {}
 
-  '@osdlc/markdown-link@0.12.1': {}
+  '@osdlc/markdown-link@0.12.2': {}
 
   '@osdlc/markdown-render@0.8.6':
     dependencies:
-      '@osdlc/markdown-link': 0.12.1
-      '@osdlc/markdown-tags': 0.4.5
+      '@osdlc/markdown-link': 0.12.2
+      '@osdlc/markdown-tags': 0.4.6
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
@@ -2660,9 +2660,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@osdlc/markdown-tags@0.4.5':
+  '@osdlc/markdown-tags@0.4.6':
     dependencies:
-      '@osdlc/markdown-link': 0.12.1
+      '@osdlc/markdown-link': 0.12.2
 
   '@oslojs/encoding@1.1.0': {}
 
@@ -2845,7 +2845,7 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@ungap/structured-clone@1.4.0': {}
+  '@ungap/structured-clone@1.4.1': {}
 
   '@vitejs/plugin-vue-jsx@5.1.8(vite@8.4.5(yaml@2.9.1))(vue@3.5.45)':
     dependencies:
@@ -3368,7 +3368,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       '@types/unist': 3.0.3
-      '@ungap/structured-clone': 1.4.0
+      '@ungap/structured-clone': 1.4.1
       hast-util-from-parse5: 8.0.4
       hast-util-to-parse5: 8.0.2
       html-void-elements: 3.0.0
@@ -3383,7 +3383,7 @@ snapshots:
   hast-util-sanitize@5.0.2:
     dependencies:
       '@types/hast': 3.0.5
-      '@ungap/structured-clone': 1.4.0
+      '@ungap/structured-clone': 1.4.1
       unist-util-position: 5.0.0
 
   hast-util-to-html@9.0.7:
@@ -3641,7 +3641,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
-      '@ungap/structured-clone': 1.4.0
+      '@ungap/structured-clone': 1.4.1
       devlop: 1.1.0
       micromark-util-sanitize-uri: 2.0.1
       trim-lines: 3.0.1

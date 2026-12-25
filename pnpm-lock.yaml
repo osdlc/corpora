@@ -12,8 +12,8 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       '@osdlc/corpus-schema':
-        specifier: ^0.9.0
-        version: 0.9.1
+        specifier: ^0.10.0
+        version: 0.10.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -163,8 +163,8 @@ packages:
   '@osdlc/corpus-profile-claims@0.3.0':
     resolution: {integrity: sha512-Dc/fMsVRGuCIxaT9/2qu7We2EwBBr7QNjCLJoxu0XmpbT8RrrgQbO3TzSn2ycqrr4E5pkCPJzVoiiH92nlm1OQ==}
 
-  '@osdlc/corpus-schema@0.9.1':
-    resolution: {integrity: sha512-qHLXm3L8jk1/o5IB18+ENZXnjtgT2R9m7wD1nWSLR9nJvW6aaHRfjsc30nIs+LjHp6Hg7gkkAYZRts07OsV//g==}
+  '@osdlc/corpus-schema@0.10.0':
+    resolution: {integrity: sha512-whgrPTib9cnn80lZSEBwvthwVuRAQ1Bitjbuqf2VYl1SobgUpqNyFwhFOI9MWw5Vz/LhhotF8FYHujsRGt8m5Q==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -172,8 +172,8 @@ packages:
     resolution: {integrity: sha512-gCzQ1zV9WjBM23Cuqi1zQXErHmCwP2/vUaUwx7twm5X1PzH+vu6PxMgWd8iswJHkPV/h7s8jKywQjYrtEbgIig==}
     engines: {node: '>=22'}
 
-  '@osdlc/markdown-link@0.12.1':
-    resolution: {integrity: sha512-xCq2MBrSj3ihFUcBStybZSken7EbnKKUGBiK9YcpLDyfI37+8b6HRFYf6oRF4SMyeQ4dluVFgq/R83dRLXAXPw==}
+  '@osdlc/markdown-link@0.12.2':
+    resolution: {integrity: sha512-QZ0FzLYocEPRkZ+/5zXh09ct298yk00vkZxrE6qqLpI0aCVmaAXPT7h5y2+dfIM5RGiE1uAvJYsA1bAVp0y1FQ==}
     engines: {node: '>=22'}
 
   '@pnpm/deps.graph-sequencer@1100.0.1':
@@ -415,17 +415,17 @@ snapshots:
 
   '@osdlc/corpus-profile-claims@0.3.0': {}
 
-  '@osdlc/corpus-schema@0.9.1':
+  '@osdlc/corpus-schema@0.10.0':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.3
-      '@osdlc/markdown-link': 0.12.1
+      '@osdlc/markdown-link': 0.12.2
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       yaml: 2.9.1
 
   '@osdlc/frontmatter-lossless@1.1.3': {}
 
-  '@osdlc/markdown-link@0.12.1': {}
+  '@osdlc/markdown-link@0.12.2': {}
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
