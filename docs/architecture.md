@@ -99,7 +99,7 @@ The files in the repository are the source. Three things are made from them:
 
 | | For | Made by |
 | --- | --- | --- |
-| **A vault folder** | People who keep notes. Plain notes with readable names and links | `pnpm run vault` for data and research. A schema package has a `starter/` folder, written by hand |
+| **A vault folder** | People who keep notes. Plain notes with readable names and links | `pnpm run vault` for data and research. A schema package that people fill in has a `starter/` folder, written by hand |
 | **The npm package** | Apps, and people who check their own notes | The release, below |
 | **The site** | Anyone who wants to browse | The site build, below |
 
