@@ -3,10 +3,12 @@
 
 const KEY = Symbol.for('osdlc-corpora-site')
 
-/** Keep the catalog and the entry being built for the pages. */
+/** Keep the catalog, the categories and the entry being built for the pages. */
 export const setRunning = (running) => (globalThis[KEY] = running)
 
 export const catalog = () => globalThis[KEY].catalog
+/** The categories to show, each with its topics. */
+export const categories = () => globalThis[KEY].categories
 /** The entry of the corpus being built, or undefined when it is the index. */
 export const current = () => globalThis[KEY].entry
 

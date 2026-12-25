@@ -1,7 +1,28 @@
-# Plan for the health and knowledge corpora
+# Plan for the corpora
 
-Written 2026-12-22. It moves two plans to this repository and adds schemas that people fill in
-themselves. The plans still hold, and this page does not repeat them:
+Written 2026-12-22, and widened on 2026-12-24 from health and quantified self to any subject.
+
+## What they are for
+
+Open schemas and data that anyone can use: people who keep notes in Obsidian or an app like it,
+developers, and communities around a subject. That takes two things:
+
+- **Schemas** for the things people commonly keep records of, to fill in with their own.
+- **Data** that is the same for everyone, such as what a nutrient, a muscle or a build tool is, with the
+  **research** behind it where there is some.
+
+They never hold anyone's own records, such as meals eaten or films watched.
+
+## The packages, by category
+
+The categories are broad on purpose, and [`categories.json`](../categories.json) holds them. Each area
+is worked on separately, so its rows can move independently of the others.
+
+### Quantified self
+
+The goal here is a quantified self app, with open schemas and data under it that quantified self
+communities and other tracking apps can use too. Two plans in osdlc/osdlc cover most of it. They still
+hold, and this page does not repeat them:
 
 - [The food corpus plan](https://github.com/osdlc/osdlc/blob/main/docs/planning/food-corpus.md)
   (osdlc tasks 89 to 96)
@@ -9,36 +30,38 @@ themselves. The plans still hold, and this page does not repeat them:
   (osdlc tasks 97 to 102)
 
 Where this page and those plans differ, on place, order or status, this page is right.
-
-## What they are for
-
-The goal is a quantified self app, with open schemas and data under it that anyone else can use too:
-quantified self communities, people who keep notes in Obsidian or an app like it, and other tracking
-apps. That takes two things:
-
-- **Schemas** for the things people commonly track, to fill in with their own records.
-- **Data** that is the same for everyone, such as what a nutrient, a food, a muscle or an exercise
-  is, with the **research** behind it where there is some.
-
-They never hold anyone's own records, such as meals eaten or workouts done.
-
-## The packages, in order
-
-Each area is worked on separately, so its rows can move independently of the others.
+[What to track, in order](../tracking/plan.md) ranks what people track, and what each thing needs.
 
 | Area | Package | Kind | Holds | Source and license | State |
 | --- | --- | --- | --- | --- | --- |
+| Tracking | [`tracking/profile`](../tracking/profile/) | Schema with a small example | The types that work for anything: daily notes, habits, and measures, which say what a property means | Ours | Built |
+| Health | [`health/profile`](../health/profile/) | Schema with a small example | Types for sleep, mood and body measurements | Ours | Built |
+| Health | [`health/measures`](../health/measures/) | Data | 115 measures, such as vitals, body measures and lab tests, with their units, and 8 panels that group them | US public domain pages for units. Our own slugs as ids. No LOINC codes yet, since they come with license terms | Built |
+| Fitness | [`fitness/muscles`](../fitness/muscles/), with [`fitness/evidence`](../fitness/evidence/) | Data, with research | Muscles, muscle groups and body regions, with ids in the standard anatomies | A source with a clear license for each part | Built |
+| Fitness | [`fitness/vocab`](../fitness/vocab/) | Data | What a workout can measure, ways of measuring, equipment, movement patterns, activity kinds | Written here from the fitness plan. The existing lists wait for the owner | Built |
+| Fitness | Exercises | Data, with research | Exercises, the muscles each one works, equipment, and how each is measured | Waits for muscles and the vocabulary | Planned |
 | Food | [`food/nutrients`](../food/nutrients/) | Data | 74 nutrients, their units, Daily Values and outside ids. For 44 of them, what they do, and what too little or too much causes | USDA (CC0), FDA and NIH (public domain). Ours: MIT OR Apache-2.0 | Built |
 | Food | [`food/evidence`](../food/evidence/) | Research | The 125 claims behind those 44, with the words of the page | NIH and FDA pages, public domain | Built |
 | Food | `food/usda-fdc` | Data | About 8,300 USDA foods, with nutrients per 100 g and portions, and the builder that makes them | USDA FoodData Central, CC0 | Next. Its builder needs to download from fdc.nal.usda.gov |
 | Food | `food/open-food-facts` | Data | A small slice of packaged foods | ODbL, share-alike, so it stays apart from every other corpus | Optional, later |
-| Tracking | [`tracking/profile`](../tracking/profile/) | Schema with a small example | The types that work for anything: daily notes, habits, and measures, which say what a property means | Ours | Built |
-| Health | [`health/profile`](../health/profile/) | Schema with a small example | Types for sleep, mood and body measurements | Ours | Built |
-| Health | [`health/measures`](../health/measures/) | Data | 115 measures, such as vitals, body measures and lab tests, with their units, and 8 panels that group them | US public domain pages for units. Our own slugs as ids. No LOINC codes yet, since they come with license terms | Built |
+
+### Culture
+
+| Area | Package | Kind | Holds | Source and license | State |
+| --- | --- | --- | --- | --- | --- |
 | Media | [`media/profile`](../media/profile/) | Schema with a small example | Types for what people watch, read, play and listen to | Ours | Built |
-| Fitness | [`fitness/muscles`](../fitness/muscles/), with [`fitness/evidence`](../fitness/evidence/) | Data, with research | Muscles, muscle groups and body regions, with ids in the standard anatomies | A source with a clear license for each part | Built |
-| Fitness | [`fitness/vocab`](../fitness/vocab/) | Data | What a workout can measure, ways of measuring, equipment, movement patterns, activity kinds | Written here from the fitness plan. The existing lists wait for the owner | Built |
-| Fitness | Exercises | Data, with research | Exercises, the muscles each one works, equipment, and how each is measured | Waits for muscles and the vocabulary | Planned |
+
+### Computing
+
+| Area | Package | Kind | Holds | Source and license | State |
+| --- | --- | --- | --- | --- | --- |
+| System cleanup | [`system-cleanup/profile`](../system-cleanup/profile/) | Schema | Types for a cited record of where tools keep data on disk | Ours | Built. Not released from here |
+| System cleanup | [`system-cleanup/reference`](../system-cleanup/reference/) | Research | That record, for 68 tools and apps | Quotes from the pages it names. Ours: MIT OR Apache-2.0 | Built. Not released from here |
+
+### Other data
+
+Nothing is planned yet. A corpus on any other subject can come at any time. It needs a folder that
+follows [layout.md](layout.md), and a category only once one fits.
 
 ## How people get one
 

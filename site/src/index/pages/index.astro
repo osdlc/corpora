@@ -1,14 +1,13 @@
 ---
-// The index: every schema, corpus and research package, by topic.
+// The index: every schema, corpus and research package, by category and topic.
 import '@osdlc/corpus-site/corpus-site.css'
 import '../../site.css'
 import { BASE, corpusUrl, REPO, schemaUrl, sourceUrl } from '../../../lib/address.mjs'
-import { catalog, inWords, KINDS } from '../../../lib/shared.mjs'
+import { catalog, categories, inWords, KINDS } from '../../../lib/shared.mjs'
 import { siteConfig } from '../../../lib/config.mjs'
 
 const entries = catalog()
 const count = new Intl.NumberFormat('en')
-const topics = [...new Set(entries.map((entry) => entry.topic))]
 const order = Object.keys(KINDS)
 const inTopic = (topic) =>
   entries
@@ -26,7 +25,7 @@ const holds = (entry) =>
         .map((type) => `${count.format(type.count)} ${type.label.toLowerCase()}`)
         .join(', ')
 const title = 'corpora'
-const description = 'Open schemas and data for tracking your life and keeping what you know: food, fitness, health, media and more.'
+const description = 'Open schemas and data in plain Markdown files, for people who keep notes and for apps: quantified self, culture, computing and more.'
 ---
 
 <!doctype html>
@@ -66,28 +65,34 @@ const description = 'Open schemas and data for tracking your life and keeping wh
         <p class="kind-help" aria-live="polite"></p>
       </header>
       {
-        topics.map((topic) => (
-          <section class="topic" aria-labelledby={`topic-${topic}`}>
-            <h2 id={`topic-${topic}`}>{inWords(topic)}</h2>
-            <ul class="entries">
-              {inTopic(topic).map((entry) => (
-                <li data-kind={entry.kind}>
-                  <article class="entry">
-                    <h3>
-                      <a href={corpusUrl(entry.dir)}>{entry.title}</a>
-                      <span class="cs-badge" data-color={KINDS[entry.kind].color} title={KINDS[entry.kind].help}>{KINDS[entry.kind].label}</span>
-                    </h3>
-                    <p>{siteConfig(entry).description}</p>
-                    <p class="holds">{holds(entry)}</p>
-                    <p class="links">
-                      <a href={corpusUrl(entry.dir)}>{entry.kind !== 'schema' ? 'Browse' : entry.records > 0 ? 'See the example' : 'Open'}</a>
-                      <a href={schemaUrl(entry.dir)}>Fields</a>
-                      <a href={sourceUrl(entry.dir)}>GitHub</a>
-                    </p>
-                  </article>
-                </li>
-              ))}
-            </ul>
+        categories().map((category) => (
+          <section class="category" aria-labelledby={`category-${category.id}`}>
+            <h2 id={`category-${category.id}`}>{category.title}</h2>
+            <p class="category-about">{category.description}</p>
+            {category.topics.map((topic) => (
+              <section class="topic" aria-labelledby={`topic-${topic}`}>
+                <h3 id={`topic-${topic}`}>{inWords(topic)}</h3>
+                <ul class="entries">
+                  {inTopic(topic).map((entry) => (
+                    <li data-kind={entry.kind}>
+                      <article class="entry">
+                        <h4>
+                          <a href={corpusUrl(entry.dir)}>{entry.title}</a>
+                          <span class="cs-badge" data-color={KINDS[entry.kind].color} title={KINDS[entry.kind].help}>{KINDS[entry.kind].label}</span>
+                        </h4>
+                        <p>{siteConfig(entry).description}</p>
+                        <p class="holds">{holds(entry)}</p>
+                        <p class="links">
+                          <a href={corpusUrl(entry.dir)}>{entry.kind !== 'schema' ? 'Browse' : entry.records > 0 ? 'See the example' : 'Open'}</a>
+                          <a href={schemaUrl(entry.dir)}>Fields</a>
+                          <a href={sourceUrl(entry.dir)}>GitHub</a>
+                        </p>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </section>
         ))
       }
@@ -104,8 +109,8 @@ const description = 'Open schemas and data for tracking your life and keeping wh
           help.textContent = chosen.dataset.help ?? ''
           for (const item of document.querySelectorAll('.entries > li'))
             item.hidden = chosen.dataset.kind !== '' && item.dataset.kind !== chosen.dataset.kind
-          for (const topic of document.querySelectorAll('.topic'))
-            topic.hidden = topic.querySelector('.entries > li:not([hidden])') === null
+          for (const section of document.querySelectorAll('.topic, .category'))
+            section.hidden = section.querySelector('.entries > li:not([hidden])') === null
         }
         group.hidden = false
         group.addEventListener('click', (event) => {

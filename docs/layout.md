@@ -1,7 +1,7 @@
 # How a package is laid out
 
-For anyone adding a corpus here. The rules of the format itself are in the
-[corpus-schema spec](https://github.com/osdlc/osdlc/blob/main/packages/conformance/corpus-schema/SPEC.md).
+For anyone adding a corpus here. [architecture.md](architecture.md) has the overview, and the rules of the
+format itself are in the [corpus-schema spec](https://github.com/osdlc/osdlc/blob/main/packages/conformance/corpus-schema/SPEC.md).
 
 ## Four layers
 
@@ -95,11 +95,14 @@ A package can say how its drop is made, under `vault` in `package.json`. All of 
 ## Folders
 
 ```text
-<topic>/                    food, fitness, health, media, tracking
+<topic>/                    food, fitness, health, media, system-cleanup, tracking
   profile/                  schemas that people fill in, with starter/
   <name>/                   data, one folder per corpus: food/nutrients
   evidence/                 research behind the topic's data, when there is any
 ```
+
+A topic is any subject, and can be new. Its broad category, such as quantified self, is not in the path or
+in a name, so that it can change. [`categories.json`](../categories.json) holds it.
 
 Each of those folders is one package:
 
@@ -188,8 +191,10 @@ Statements in a research package are the exception. The claims profile nests its
 ## Adding it to the repository
 
 1. Add the folder. The workspace, the checks, the vault drops, the site and the release all find it there,
-   so it is listed nowhere.
+   so none of them needs a change.
 2. Run `pnpm install`, which adds it to the lockfile, then `pnpm run validate`.
-3. Add a row to the table in the root README.
+3. For a new topic, name it under a category in [`categories.json`](../categories.json). Add a category if
+   none fits, or leave the topic out: the site then shows it under Other.
+4. Add a row to the root README, under the same category.
 
 [releasing.md](releasing.md) says what happens to it then, and how to pick a version for a later change.

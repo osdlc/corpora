@@ -7,7 +7,7 @@ GitHub Pages at <https://osdlc.github.io/corpora/>.
 
 | Address | Shows |
 | --- | --- |
-| `/corpora/` | The index, by topic. `?kind=schema`, `data` or `research` shows one kind |
+| `/corpora/` | The index, by category and topic. `?kind=schema`, `data` or `research` shows one kind |
 | `/corpora/food/nutrients/` | One corpus: its types, records, filters and search, from corpus-site |
 | `/corpora/food/nutrients/schema/nutrients/` | The fields of one type: what each means and may hold |
 
@@ -19,6 +19,8 @@ A package of schemas holds no records, so its pages show the types first and the
 There is nothing to add here. The build finds every `<topic>/<name>/package.json` with a `corpus` field.
 The address is the folder, so two corpora can use the same names for their notes.
 
+- **Its category** comes from [`categories.json`](../categories.json), by its topic. A topic that is not
+  listed there shows under Other, at the end.
 - **Its kind** comes from the corpus: every type abstract is a schema package, a `statements` type is
   research, and anything else is data.
 - **Its title and text** are the heading and the text of the root file, `<name>.corpus-schema.md`.

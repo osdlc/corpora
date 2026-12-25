@@ -11,7 +11,7 @@
   },
   "homepage": "https://github.com/osdlc/corpora/tree/main/media/profile#readme",
   "bugs": "https://github.com/osdlc/osdlc/issues",
-  "keywords": ["corpus-schema", "corpus-profile", "media", "movies", "books", "quantified-self", "obsidian", "markdown"],
+  "keywords": ["corpus-schema", "corpus-profile", "media", "movies", "books", "obsidian", "markdown"],
   "publishConfig": {
     "access": "public"
   },
