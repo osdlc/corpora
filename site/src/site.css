@@ -49,10 +49,19 @@
   color: var(--cs-muted);
   font-size: var(--cs-small);
 }
-.topic h2 {
-  margin: 2.25rem 0 0.75rem;
+.category h2 {
+  margin: 2.75rem 0 0.25rem;
   color: var(--cs-text-strong);
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+}
+.category-about {
+  margin: 0;
+  color: var(--cs-muted);
+}
+.topic h3 {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--cs-text-strong);
+  font-size: 1.125rem;
 }
 .entries {
   display: grid;
@@ -71,7 +80,7 @@
   border: 1px solid var(--cs-border);
   border-radius: var(--cs-radius);
 }
-.entry h3 {
+.entry h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

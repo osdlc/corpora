@@ -1,8 +1,11 @@
 # corpora
 
-Open schemas and data for tracking your life and keeping what you know: food, fitness, health, media
-and more. They are for quantified self communities, for people who keep notes in Obsidian or an app
-like it, and for the developers of tracking apps.
+Open schemas and data on many subjects, in plain files that people can read and apps can load. They
+cover what people measure about themselves, what they watch and read, and the software they use, and any
+other subject can join them.
+
+They are for people who keep notes in Obsidian or an app like it, for developers who need data or a
+format to keep it in, and for anyone who wants to see where a fact comes from.
 
 Everything here is a [corpus-schema](https://github.com/osdlc/osdlc/blob/main/packages/conformance/corpus-schema/SPEC.md)
 corpus: a folder of plain Markdown files with typed frontmatter. You can open it in Obsidian, edit it
@@ -39,23 +42,56 @@ version number promises.
 
 ## What is here
 
+The packages are in broad categories, so that quantified self is one subject among several.
+
+### Quantified self
+
+What people measure and log about themselves, and the facts that go with it.
+
 | Package | Kind | Holds |
 | --- | --- | --- |
-| [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers, and for 44 of them what they do and what too little or too much causes |
-| [`food/evidence`](food/evidence/) | Research | The 125 claims behind that, each with the words of an NIH or FDA page |
 | [`tracking/profile`](tracking/profile/) | Schema | Daily notes, habits, and measures, which say what a number in your notes means |
 | [`health/profile`](health/profile/) | Schema | Notes for sleep, moods and body measurements |
 | [`health/measures`](health/measures/) | Data | 115 things a person can measure about their health, each with a stable slug, its units and its name at Apple and Google, and 8 panels that group them |
 | [`fitness/muscles`](fitness/muscles/) | Data | 250 muscles, and the groups that people train and log them by |
 | [`fitness/evidence`](fitness/evidence/) | Research | The 677 claims behind the muscles, with the words of a book or paper |
 | [`fitness/vocab`](fitness/vocab/) | Data | What a workout can measure, 132 kinds of activity, 117 kinds of equipment and more |
+| [`food/nutrients`](food/nutrients/) | Data | The 74 nutrients that foods are measured for: a stable slug, a unit, a US Daily Value and outside identifiers, and for 44 of them what they do and what too little or too much causes |
+| [`food/evidence`](food/evidence/) | Research | The 125 claims behind that, each with the words of an NIH or FDA page |
+
+### Culture
+
+What people make, and what they watch, read, play and listen to.
+
+| Package | Kind | Holds |
+| --- | --- | --- |
 | [`media/profile`](media/profile/) | Schema | Films, shows, books, games, albums and podcasts, and a log of each time through one |
+
+### Computing
+
+Software, and the machines it runs on.
+
+| Package | Kind | Holds |
+| --- | --- | --- |
 | [`system-cleanup/profile`](system-cleanup/profile/) | Schema | Record types for a cited record of where tools and apps keep data that can be reclaimed from disk |
 | [`system-cleanup/reference`](system-cleanup/reference/) | Research | That record: 68 package managers, build tools, model runtimes, editors and the like. host-cleaner's plugins are built from it |
 
-All of them can be browsed at <https://osdlc.github.io/corpora/>. [docs/plan.md](docs/plan.md) lists what
-comes next. [docs/layout.md](docs/layout.md) says how a package is laid out, for anyone adding one, and
-[docs/releasing.md](docs/releasing.md) how one is versioned and released.
+### Anything else
+
+A corpus does not have to fit a category to be here. The categories are only a way to group the topics
+on this page and on the site. They are in [`categories.json`](categories.json), where a line moves a
+topic or adds a category, and no package name, folder or record changes with them.
+
+## Find out more
+
+All of them can be browsed at <https://osdlc.github.io/corpora/>.
+
+| Page | Says |
+| --- | --- |
+| [docs/architecture.md](docs/architecture.md) | How a corpus works, and how this repository checks, publishes and releases them |
+| [docs/layout.md](docs/layout.md) | How a package is laid out, for anyone adding one |
+| [docs/releasing.md](docs/releasing.md) | How one is versioned and released to npm |
+| [docs/plan.md](docs/plan.md) | What comes next |
 
 ## Check them
 

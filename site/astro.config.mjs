@@ -4,12 +4,14 @@ import vue from '@astrojs/vue'
 import { corpusSite, getSite } from '@osdlc/corpus-site'
 import { defineConfig } from 'astro/config'
 import { BASE, corpusUrl, linkFolders, ORIGIN } from './lib/address.mjs'
+import { groupTopics, readCategories } from './lib/categories.mjs'
 import { siteConfig } from './lib/config.mjs'
 import { catalog, current } from './lib/context.mjs'
 import { setRunning } from './lib/shared.mjs'
 
 const entry = current()
-setRunning({ catalog: catalog(), entry })
+const topics = [...new Set(catalog().map((one) => one.topic))]
+setRunning({ catalog: catalog(), categories: groupTopics(readCategories(), topics), entry })
 const component = (name) => `./src/corpus/components/${name}.astro`
 
 /** Runs after corpusSite has loaded the corpus, and before any page is drawn. */

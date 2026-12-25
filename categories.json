@@ -1,0 +1,20 @@
+[
+  {
+    "id": "quantified-self",
+    "title": "Quantified self",
+    "description": "What people measure and log about themselves, and the facts that go with it.",
+    "topics": ["tracking", "health", "fitness", "food"]
+  },
+  {
+    "id": "culture",
+    "title": "Culture",
+    "description": "What people make, and what they watch, read, play and listen to.",
+    "topics": ["media"]
+  },
+  {
+    "id": "computing",
+    "title": "Computing",
+    "description": "Software, and the machines it runs on.",
+    "topics": ["system-cleanup"]
+  }
+]
