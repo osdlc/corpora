@@ -43,7 +43,8 @@ CORPUS=food/nutrients pnpm run dev    # one corpus, or the index with no CORPUS
 
 After a change to a schema or a root file, delete `.generated/` before `dev`.
 
-`.github/workflows/site.yml` builds the site on each pull request and publishes it from `main`.
+`.github/workflows/site.yml` builds the site on each pull request, and validates every
+corpus there too. It publishes the site from `main`.
 
 ## How it is put together
 
