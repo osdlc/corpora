@@ -135,4 +135,4 @@ pnpm install
 pnpm run validate     # corpus-schema validate --strict, the profiles and the corpora
 ```
 
-CI runs the same check on every pull request (`.github/workflows/validate.yml`).
+CI runs the same check on every pull request (`.github/workflows/site.yml`).

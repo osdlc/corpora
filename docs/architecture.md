@@ -110,10 +110,8 @@ which finds and filters records, or parse the files itself.
 
 ```mermaid
 flowchart TD
-  pr["Pull request"] --> check["validate.yml<br/>every corpus, strictly"]
-  pr --> trial["site.yml<br/>builds the site, publishes nothing"]
+  pr["Pull request"] --> check["site.yml<br/>builds the site, publishes nothing,<br/>and checks every corpus, strictly"]
   check --> merge["Merge to main"]
-  trial --> merge
   merge --> site["site.yml<br/>builds the site"] --> pages["GitHub Pages"]
   merge --> publish["packages-publish.yml<br/>checks again, then releases"]
   publish -- "a version is not on npm yet" --> npm["npm, a git tag<br/>and a GitHub release"]
