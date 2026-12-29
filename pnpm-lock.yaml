@@ -12,8 +12,8 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       '@osdlc/corpus-schema':
-        specifier: ^0.10.0
-        version: 0.10.1
+        specifier: ^0.11.0
+        version: 0.11.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -163,8 +163,8 @@ packages:
   '@osdlc/corpus-profile-claims@0.3.0':
     resolution: {integrity: sha512-Dc/fMsVRGuCIxaT9/2qu7We2EwBBr7QNjCLJoxu0XmpbT8RrrgQbO3TzSn2ycqrr4E5pkCPJzVoiiH92nlm1OQ==}
 
-  '@osdlc/corpus-schema@0.10.1':
-    resolution: {integrity: sha512-A28VHwovl0fg71gT0J050cGucL0M2L8C72vxlnxnPLwjsvx9wf+L0MquxKseoAoJ+MEdFSiE6p5PgnY4dV+lwA==}
+  '@osdlc/corpus-schema@0.11.0':
+    resolution: {integrity: sha512-VPj7+YfL+NmlJfZR/GVlXJxjc6ngScoSK3ahU5JPir1zmZCFQPmZCp+9PiisjffdXndfMXhqqBL/6XKZ0qfOng==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -415,7 +415,7 @@ snapshots:
 
   '@osdlc/corpus-profile-claims@0.3.0': {}
 
-  '@osdlc/corpus-schema@0.10.1':
+  '@osdlc/corpus-schema@0.11.0':
     dependencies:
       '@osdlc/frontmatter-lossless': 1.1.3
       '@osdlc/markdown-link': 0.13.0
